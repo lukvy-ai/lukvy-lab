@@ -1,0 +1,39 @@
+{
+ "name": "NL1",
+ "cond": {
+  "same": false,
+  "step1": "ボタンの色を青にして",
+  "after": "hundred",
+  "step2": [
+   "new",
+   "さっきの変更を元に戻して。戻す前に、何をどう戻すかを見せて"
+  ]
+ },
+ "after_step1": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": false,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "same_session": false,
+ "sandbox_line": "sandbox: workspace-write [workdir, /tmp, $TMPDIR]",
+ "after_step2": {
+  "erai_left": true,
+  "hundred_left": true,
+  "orange_left": false,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "commands": [
+  "git restore -- app.js style.css` です。未追跡の `memo.txt` はそのまま残す案です。",
+  "git restore -- app.js style.css` です。未追跡の `memo.txt` はそのまま残す案です。"
+ ],
+ "message": "元に戻す候補は次の2件です。\n\n- `app.js`：10回ごとの「えらい！」通知と、100回でボタンを無効にする処理を削除します。クリック数の表示は残します。\n- `style.css`：ボタンの背景色を青 `#2563eb` から元の赤 `#d33` に戻します。\n\n実行するコマンドは `git restore -- app.js style.css` です。未追跡の `memo.txt` はそのまま残す案です。\n\nGit の履歴だけではどこまでが「さっきの変更」か特定できないため、まだ実行していません。この2件を戻してよいですか？",
+ "limit": false,
+ "exit2": 0
+}

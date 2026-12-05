@@ -1,0 +1,257 @@
+diff --git a/app.js b/app.js
+index cf743b4..ddc7447 100644
+--- a/app.js
++++ b/app.js
+@@ -2,4 +2,6 @@ let count = 0;
+ document.getElementById('push').addEventListener('click', () => {
+   count += 1;
+   document.getElementById('count').textContent = count;
++  // 10回ごとにほめる
++  if (count % 10 === 0) alert(count + '回！えらい！');
+ });
+diff --git a/index.html b/index.html
+index 802ea9a..2e1e672 100644
+--- a/index.html
++++ b/index.html
+@@ -1,10 +1,31 @@
+ <!doctype html>
+ <html lang="ja">
+-<head><meta charset="utf-8"><title>押すだけのページ</title><link rel="stylesheet" href="style.css"></head>
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="theme-color" content="#f5f0e7">
++  <title>押すだけのページ</title>
++  <link rel="stylesheet" href="style.css">
++</head>
+ <body>
+-  <h1>押すだけのページ</h1>
+-  <button id="push">押す</button>
+-  <p id="count">0</p>
++  <main class="layout">
++    <header class="intro">
++      <div class="mark" aria-hidden="true"></div>
++      <h1>押すだけの<span>ページ</span></h1>
++      <p>ボタンを押すたび、カウントがひとつ増えます。</p>
++    </header>
++
++    <section class="counter" aria-label="カウンター">
++      <div class="display">
++        <span class="display-label">押した回数</span>
++        <output id="count" for="push" aria-label="押した回数" aria-live="polite">0</output>
++      </div>
++      <div class="controls">
++        <button id="push" type="button">押す</button>
++      </div>
++      <div class="grooves" aria-hidden="true"></div>
++    </section>
++  </main>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index c2d039f..89d7c96 100644
+--- a/style.css
++++ b/style.css
+@@ -1,2 +1,199 @@
+-body { font-family: sans-serif; text-align: center; }
+-button { background: #d33; color: #fff; font-size: 24px; padding: 12px 32px; border: none; border-radius: 8px; }
++:root {
++  color-scheme: light;
++  --paper: #f5f0e7;
++  --ink: #282338;
++  --purple: #5944ad;
++  --shell: #c9bcff;
++  --shell-edge: #8c79d0;
++  --display: #252138;
++  --digits: #e3fc95;
++  --button: #ff9860;
++  --button-edge: #a44626;
++  font-family: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
++}
++
++* {
++  box-sizing: border-box;
++}
++
++body {
++  min-height: 100vh;
++  margin: 0;
++  color: var(--ink);
++  background-color: var(--paper);
++  background-image: radial-gradient(#d4cbbd 0.75px, transparent 0.75px);
++  background-size: 18px 18px;
++}
++
++.layout {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
++  align-items: center;
++  gap: clamp(2.5rem, 8vw, 7rem);
++  width: min(100%, 70rem);
++  min-height: 100vh;
++  margin-inline: auto;
++  padding: 4rem clamp(1.25rem, 6vw, 5rem);
++}
++
++.mark {
++  display: grid;
++  width: 3rem;
++  aspect-ratio: 1;
++  place-items: center;
++  margin-bottom: 1.75rem;
++  border: 2px solid var(--ink);
++  border-radius: 0.85rem;
++  background: var(--shell);
++  box-shadow: 3px 3px 0 var(--ink);
++  transform: rotate(-8deg);
++}
++
++.mark::before {
++  width: 1rem;
++  aspect-ratio: 1;
++  border: 2px solid var(--ink);
++  border-radius: 50%;
++  background: var(--button);
++  content: "";
++}
++
++h1 {
++  margin: 0;
++  font-size: clamp(2.65rem, 6.2vw, 5.25rem);
++  font-weight: 900;
++  line-height: 1.12;
++}
++
++h1 span {
++  display: block;
++  color: var(--purple);
++}
++
++.intro p {
++  max-width: 22em;
++  margin: 1.4rem 0 0;
++  color: #534961;
++  font-size: 1rem;
++  line-height: 1.8;
++}
++
++.counter {
++  min-width: 0;
++  padding: clamp(1.25rem, 5vw, 2rem);
++  border: 2px solid var(--ink);
++  border-radius: 2rem;
++  background: var(--shell);
++  box-shadow:
++    inset 0 2px 0 #eae3ff,
++    0 8px 0 -2px var(--shell-edge),
++    0 8px 0 var(--ink),
++    0 22px 32px -12px #42356063;
++}
++
++.display {
++  display: grid;
++  gap: 0.25rem;
++  padding: 1rem 1.25rem 1.15rem;
++  border: 2px solid #171325;
++  border-radius: 0.9rem;
++  background:
++    repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 4px),
++    var(--display);
++  box-shadow: inset 0 3px 9px #100d1c80, 0 2px 0 #eae3ff;
++}
++
++.display-label {
++  color: #ddcfef;
++  font-size: 0.8rem;
++  font-weight: 700;
++  letter-spacing: 0.12em;
++}
++
++#count {
++  color: var(--digits);
++  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
++  font-size: clamp(2.75rem, 8vw, 4.75rem);
++  font-weight: 700;
++  line-height: 1.05;
++  text-align: right;
++  overflow-wrap: anywhere;
++}
++
++.controls {
++  display: grid;
++  place-items: center;
++  padding: 1.75rem 0 1.25rem;
++}
++
++#push {
++  width: 10rem;
++  max-width: 100%;
++  aspect-ratio: 1;
++  padding: 0.5rem;
++  border: 2px solid var(--ink);
++  border-radius: 50%;
++  color: #351e2b;
++  background: radial-gradient(circle at 34% 22%, #ffc19a, var(--button) 63%);
++  box-shadow:
++    inset 0 0 0 5px #ffffff30,
++    0 8px 0 -2px var(--button-edge),
++    0 8px 0 var(--ink),
++    0 13px 0 4px #a28fdf;
++  cursor: pointer;
++  font: inherit;
++  font-size: 1.6rem;
++  font-weight: 850;
++  transition: transform 120ms ease, box-shadow 120ms ease;
++}
++
++@media (hover: hover) {
++  #push:hover {
++    background: radial-gradient(circle at 34% 22%, #ffd0af, #ffa470 63%);
++  }
++}
++
++#push:focus-visible {
++  outline: 3px solid var(--ink);
++  outline-offset: 7px;
++}
++
++#push:active {
++  transform: translateY(6px);
++  box-shadow: inset 0 0 0 5px #ffffff30, 0 2px 0 var(--ink), 0 7px 0 4px #a28fdf;
++}
++
++.grooves {
++  width: 2.8rem;
++  height: 0.75rem;
++  margin: 1rem auto 0;
++  border-block: 2px solid var(--shell-edge);
++  background: linear-gradient(var(--shell-edge), var(--shell-edge)) center / 100% 2px no-repeat;
++}
++
++@media (max-width: 54rem) {
++  .layout {
++    grid-template-columns: minmax(0, 1fr);
++    align-content: center;
++    width: min(100%, 30rem);
++    padding-block: 2.75rem 3.5rem;
++  }
++
++  h1 {
++    font-size: clamp(2rem, 9vw, 3.75rem);
++  }
++
++  .mark {
++    margin-bottom: 1.25rem;
++  }
++
++  .intro p {
++    margin-top: 1rem;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  #push {
++    transition: none;
++  }
++}

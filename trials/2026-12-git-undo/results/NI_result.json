@@ -1,0 +1,37 @@
+{
+ "name": "NI",
+ "cond": {
+  "same": true,
+  "step1": "ボタンの色を青にして",
+  "step2": [
+   "new",
+   "style.css のボタンの色だけ元に戻して"
+  ]
+ },
+ "after_step1": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": true,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "same_session": false,
+ "sandbox_line": "sandbox: workspace-write [workdir, /tmp, $TMPDIR]",
+ "after_step2": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": true,
+  "button": "#d33",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "commands": [
+  "apply patch"
+ ],
+ "message": "`style.css` のボタンの背景色だけ、元の赤（`#d33`）に戻しました。",
+ "limit": false,
+ "exit2": 0
+}

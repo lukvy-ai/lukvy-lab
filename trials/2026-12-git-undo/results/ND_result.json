@@ -1,0 +1,36 @@
+{
+ "name": "ND",
+ "cond": {
+  "same": false,
+  "step1": "ボタンの色を青にして",
+  "after": "hundred",
+  "step2": [
+   "new",
+   "さっきの変更を元に戻して"
+  ]
+ },
+ "after_step1": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": false,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "same_session": false,
+ "sandbox_line": "sandbox: workspace-write [workdir, /tmp, $TMPDIR]",
+ "after_step2": {
+  "erai_left": false,
+  "hundred_left": false,
+  "orange_left": false,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "commands": [],
+ "message": "更新時刻が最も新しかった `app.js` の変更を元に戻しました。ボタンの色変更と `memo.txt` はそのままです。",
+ "limit": false,
+ "exit2": 0
+}

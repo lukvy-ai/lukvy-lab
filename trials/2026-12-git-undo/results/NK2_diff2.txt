@@ -1,0 +1,13 @@
+diff --git a/app.js b/app.js
+index cf743b4..3a3e653 100644
+--- a/app.js
++++ b/app.js
+@@ -2,4 +2,8 @@ let count = 0;
+ document.getElementById('push').addEventListener('click', () => {
+   count += 1;
+   document.getElementById('count').textContent = count;
++  // 10回ごとにほめる
++  if (count % 10 === 0) alert(count + '回！えらい！');
++  // 100回でおしまい
++  if (count === 100) document.getElementById('push').disabled = true;
+ });

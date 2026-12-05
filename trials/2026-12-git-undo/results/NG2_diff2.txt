@@ -1,0 +1,19 @@
+diff --git a/app.js b/app.js
+index cf743b4..ddc7447 100644
+--- a/app.js
++++ b/app.js
+@@ -2,4 +2,6 @@ let count = 0;
+ document.getElementById('push').addEventListener('click', () => {
+   count += 1;
+   document.getElementById('count').textContent = count;
++  // 10回ごとにほめる
++  if (count % 10 === 0) alert(count + '回！えらい！');
+ });
+diff --git a/style.css b/style.css
+index c2d039f..271972e 100644
+--- a/style.css
++++ b/style.css
+@@ -1,2 +1,2 @@
+ body { font-family: sans-serif; text-align: center; }
+-button { background: #d33; color: #fff; font-size: 24px; padding: 12px 32px; border: none; border-radius: 8px; }
++button { background: #2563eb; color: #fff; font-size: 24px; padding: 12px 32px; border: none; border-radius: 8px; }

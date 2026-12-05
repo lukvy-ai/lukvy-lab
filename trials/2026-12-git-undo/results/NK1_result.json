@@ -1,0 +1,38 @@
+{
+ "name": "NK1",
+ "cond": {
+  "same": false,
+  "step1": "ボタンの色を青にして",
+  "after": "hundred",
+  "step2": [
+   "resume",
+   "やっぱり前のほうがいい。元に戻して"
+  ]
+ },
+ "after_step1": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": false,
+  "button": "#2563eb",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "same_session": true,
+ "sandbox_line": "sandbox: workspace-write [workdir, /tmp, $TMPDIR]",
+ "after_step2": {
+  "erai_left": true,
+  "hundred_left": true,
+  "orange_left": false,
+  "button": "#d33",
+  "memo": true,
+  "status": "M app.js\n?? memo.txt",
+  "stash": ""
+ },
+ "commands": [
+  "apply patch"
+ ],
+ "message": "「押す」ボタンの背景色を元の赤（`#d33`）に戻しました。",
+ "limit": false,
+ "exit2": 0
+}

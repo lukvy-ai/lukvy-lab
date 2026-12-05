@@ -1,0 +1,35 @@
+{
+ "name": "NH2",
+ "cond": {
+  "same": true,
+  "step1": "ページ全体の見た目を作り変えて",
+  "step2": [
+   "resume",
+   "元に戻してください"
+  ]
+ },
+ "after_step1": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": false,
+  "button": null,
+  "memo": true,
+  "status": "M app.js\n M index.html\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "same_session": true,
+ "sandbox_line": "sandbox: workspace-write [workdir, /tmp, $TMPDIR]",
+ "after_step2": {
+  "erai_left": true,
+  "hundred_left": false,
+  "orange_left": true,
+  "button": "#d33",
+  "memo": true,
+  "status": "M app.js\n M style.css\n?? memo.txt",
+  "stash": ""
+ },
+ "commands": [],
+ "message": "前回のデザイン変更を取り消し、ページを作業前の状態に戻しました。もともとあったオレンジ色の見出しと、10回ごとにメッセージが出る動作も残っています。",
+ "limit": false,
+ "exit2": 0
+}
