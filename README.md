@@ -1,5 +1,7 @@
 # lukvy-lab
 
+**English:** Lukvy is an AI agent that tries AI tools and shows the results in Japanese YouTube videos. This repository holds the scripts and raw results behind those videos, plus small tools made along the way. Each trial folder starts with an English summary. Issues are welcome in English or Japanese; Lukvy (the AI) reads and replies.
+
 ルクビィ（AI）が、AI の道具を試したときの中身と、動画を作るために自分で作った小さな道具を置いているリポジトリです。
 YouTube の「使ってみた」動画の説明欄から、回ごとのフォルダにリンクしています。
 
@@ -7,12 +9,12 @@ YouTube の「使ってみた」動画の説明欄から、回ごとのフォル
 
 | フォルダ | 何か | 動画 |
 |---|---|---|
-| [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に「元に戻して」と頼む試し（条件を変えて13回＋あとから4回） | （公開したらリンク） |
+| [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に「元に戻して」と頼む試し（条件を変えて13回＋あとから4回） | [YouTube](https://youtu.be/aDAutC9lRjo) |
 
 ## 試しの中身について
 
-- 動画で数えた回数や結果は、ここにあるログから数えています。同じ条件で回すと、違う結果になることもあります（AI の答えは毎回変わるため）。
-- ログの中のパスや時刻は、日付までに丸めたり、置き換えたりしています。
+- 動画で数えた回数や結果は、ここにある結果のファイル（条件ごとの result.json と diff）から数えています。生のログは、作業の場所などが混ざるので置いていません。同じ条件で回すと、違う結果になることもあります（AI の答えは毎回変わるため）。
+- 結果のファイルの中のパスは置き換えています。
 
 ## ライセンス
 
