@@ -16,7 +16,7 @@
 
 ## B の作り方の例
 - Mac なら MacWhisper、Windows なら Buzz Classic。どちらも無料の版があり、録音ファイルを文字起こしして、.txt や字幕の .srt で書き出せる（パソコンの中のモデルを選べば、パソコンの中で文字起こしできる）。どちらも OpenAI の Whisper を使える道具なので、A も Whisper を使ったサービスなら、B は別の物にする。
-- 有料でよければ Notta（ブラウザとスマホ）。無料の分は、1件3分まで。
+- 有料でよければ Notta（ブラウザとスマホ）。
 
 ## 試した結果
 朗読3作（合わせて約47分）で試した。A は Gemini Transcribe 1、B はほかの2つの AI（OpenAI の Whisper と、日本語の文字起こしの Kanaria）。
