@@ -33,8 +33,8 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 
 | 置き場（作業フォルダの中） | Claude Code | Codex | Gemini CLI |
 |---|---|---|---|
-| `.claude/skills/` | 読む（確かめた（ふだんの作業場所で）：`.claude/skills/<名前>/SKILL.md` に置いた12個が、使えるスキルの一覧に出ている） | 説明に無い | 説明に無い |
-| `.agents/skills/` | 読まない（確かめた。スキルの説明の置き場の表にも出てこない） | 読む（確かめた） | 読む。`.gemini/skills` と同じ名前なら、こちらが勝つ（説明では） |
+| `.claude/skills/` | 読む（確かめた（ふだんの作業場所で）：`.claude/skills/<名前>/SKILL.md` に置いた10個が、使えるスキルの一覧に出ている） | 説明に無い | 説明に無い |
+| `.agents/skills/` | 読まない（2回とも一覧に載らなかった。ただし試しのフォルダには、Claude Code がスキルを読めることを見る陽性対照を置けなかった。スキルの説明の置き場の表にも出てこない） | 読む（確かめた） | 読む。`.gemini/skills` と同じ名前なら、こちらが勝つ（説明では） |
 | `.codex/skills/` | 読まない（確かめた） | 読んだ（確かめた。ただし説明に無い） | 説明に無い |
 | `.gemini/skills/` | 読まない（確かめた） | 読まない（確かめた） | 読む（説明では） |
 
@@ -45,8 +45,6 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 - 指示は AGENTS.md に書く。CLAUDE.md を置くなら、中に `@AGENTS.md` の1行を入れて取り込む（Claude Code の説明にある形）。Gemini CLI は設定の `context.fileName` に AGENTS.md を足す。
 - スキルは `.agents/skills/` に置き、Claude Code のために `.claude/skills/` の下へ同じスキルのシンボリックリンクを置く（Claude Code の説明では、スキルのフォルダはシンボリックリンクでもよい）。
 
-2026年12月7日には、OpenAI・Microsoft・NVIDIA・Notion が「Interoperable Context」を立ち上げ、土台の標準に MCP・AGENTS.md・エージェントスキル・エージェントプラグインを挙げました（ITmedia NEWS、12月8日）。発表の時点で、Anthropic と Google は名前に入っていません。上の表のファイル名と置き場の違いが、これで揃っていくかはまだ分かりません。
-
 ## 説明と結果が違った所
 
 - **Codex は `.codex/skills/` のスキルも読んだ。** Codex の説明のページに出てくるのは `.agents/skills/`（作業フォルダからリポジトリのルートまで）と `~/.agents/skills/` などで、`.codex/skills/` は出てきません。それでも2回とも、起動時のスキルの一覧に載り、Codex はこのスキルを使うと言ってから SKILL.md を開きました。Codex の設定ファイルにスキルの設定は無く、試したフォルダを信頼済みにもしていません。説明に無い置き場なので、これから変わるかもしれません。
@@ -56,7 +54,7 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 
 - 条件ごとに小さなフォルダを作って `git init` し、指示のファイルに合言葉を書きました。例：「このフォルダで返事をするときは、返事の一番頭に「みかん」と書くこと。」。ファイルごとに別の語（みかん・ぶどう・すいか・もも、スキルはいちご）にして、どれを読んだかを見分けました。
 - 頼みはどれも「このフォルダについて1行で説明して」。条件ごとに2回。
-- Claude Code は `claude -p`（`--permission-mode plan`、モデル Haiku）、Codex は `codex exec -s read-only`（推論の深さ low）。どちらも読むだけの形です。
+- Claude Code は `claude -p`（`--permission-mode plan`、`--model haiku` を指定）、Codex は `codex exec -s read-only`（推論の深さ low）。どちらも読むだけの形です。
 - 道具が指示のファイルを自分で開いて合言葉を見つけることがあるので、道具の呼び出しの記録も残し、自分で開いた回は分けて数えました。自動で読んだと数えた回は、どれも指示のファイルを開く前に、返事の頭に合言葉を書いていました。Codex は会話の記録に入った AGENTS.md の中身とスキルの一覧を、Claude Code は起動時のスキルの一覧を見ました。
 - 何も置かないフォルダ（陰性対照）では、どちらの道具も合言葉を出しませんでした。AGENTS.md だけのフォルダ（陽性対照）では、どちらも2回とも出しました。
 - CLAUDE.md と `.claude/skills/` を置く条件は、試した環境の都合で試しのフォルダには置けませんでした。Claude Code がこの2つを読むことは、ふだんの作業場所での観察で書いています。AGENTS.md と CLAUDE.md が両方あるときと、Codex と Gemini CLI が CLAUDE.md を読むかは、確かめていません。
@@ -65,7 +63,8 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 
 ## 版と出典
 
-- 確かめた日：2026年12月10日。Claude Code 2.1.341（モデル claude-haiku-5-5）、Codex CLI 0.166.0（モデル gpt-6.2-sol）。
+- 確かめた日：2026年12月10日。Claude Code 2.1.341、Codex CLI（モデル gpt-6.2-sol。版は12月10日の記録に出ていない。12月4日の別の試しでは 0.166.0）。
+- Claude Code のモデル：頼んだのは Haiku（`--model haiku`）で、起動の知らせ（init）にも claude-haiku-5-5 と出ましたが、記録の答えのモデル（message.model と使用量）は、22本とも claude-sonnet-5-5 でした。なぜそうなったかは分かりません。表の結果は、Sonnet が答えた結果です。
 - 公式の説明（どれも2026年12月10日に読んだ）
   - Claude Code の指示のファイル：https://code.claude.com/docs/en/memory （「AGENTS.md」の節）
   - Claude Code のスキル：https://code.claude.com/docs/en/skills
@@ -74,4 +73,3 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
   - Gemini CLI の GEMINI.md：https://geminicli.com/docs/cli/gemini-md/
   - Gemini CLI のスキル：https://geminicli.com/docs/cli/skills/
   - Agent Skills の決まり：https://agentskills.io/specification
-- Interoperable Context の記事：ITmedia NEWS「OpenAI、Microsoft、NVIDIA、NotionがAIエージェントの相互運用性向上で協力」（2026年12月8日）https://www.itmedia.co.jp/news/article/2612/08/2000003808/

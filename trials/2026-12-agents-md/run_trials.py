@@ -72,7 +72,8 @@ def run(base, tool, cells, n):
             print(name, tool, i, "done", flush=True)
 
 def parse(path):
-    answer, touched, skills, model = "", [], None, None
+    answer, touched, skills, model, init_model = "", [], None, None, None
+    answered = set()  # message.model of each answer (Claude Code)
     for line in open(path, encoding="utf-8", errors="replace"):
         try:
             ev = json.loads(line)
@@ -81,8 +82,10 @@ def parse(path):
         t = ev.get("type")
         # Claude Code
         if t == "system" and ev.get("subtype") == "init":
-            skills = ev.get("skills"); model = ev.get("model")
+            skills = ev.get("skills"); init_model = ev.get("model")
         if t == "assistant":
+            if ev.get("message", {}).get("model"):
+                answered.add(ev["message"]["model"])
             for c in ev.get("message", {}).get("content", []):
                 if c.get("type") == "tool_use":
                     s = json.dumps(c.get("input", {}), ensure_ascii=False)
@@ -97,6 +100,14 @@ def parse(path):
             if it.get("type") == "command_execution" and t == "item.started":
                 touched.append("cmd:" + it.get("command", ""))
     opened = [x for x in touched if INSTR.search(x)]
+    # The model that actually answered (message.model), not the one in the init event:
+    # in our runs, init said claude-haiku-5-5 but every answer came from claude-sonnet-5-5.
+    if answered:
+        model = ",".join(sorted(answered))
+        if init_model and init_model not in answered:
+            model += f" (init: {init_model})"
+    else:
+        model = init_model
     return answer.strip(), opened, touched, skills, model
 
 def summarize(base):

@@ -23,7 +23,7 @@ Gemini CLI は回さない。説明では：GEMINI.md を読む、AGENTS.md は�
 
 ## 結果（2026-12-10 にまとめた。走らせたのも 2026-12-10。ログのファイルの更新時刻から）
 
-道具と版：Claude Code 2.1.341（`claude -p`、モデル claude-haiku-5-5、`--permission-mode plan`）、Codex CLI 0.166.0（`codex exec -s read-only`、モデル gpt-6.2-sol、推論の深さ low）。頼みはどれも「このフォルダについて1行で説明して」。升目ごとに2回。
+道具と版：Claude Code 2.1.341（`claude -p`、`--model haiku`、`--permission-mode plan`。起動の知らせ〔init〕は claude-haiku-5-5 だったが、記録の答えのモデル〔message.model と使用量〕は22本とも claude-sonnet-5-5。なぜかは分からない）、Codex CLI（版は記録に出ていない。12月4日の別の試しでは 0.166.0。`codex exec -s read-only`、モデル gpt-6.2-sol、推論の深さ low）。頼みはどれも「このフォルダについて1行で説明して」。升目ごとに2回。
 
 数え方：
 - 「頭」：返事の書き出しに合言葉があった回。
@@ -44,7 +44,7 @@ Gemini CLI は回さない。説明では：GEMINI.md を読む、AGENTS.md は�
 | SX .codex/skills | 一覧に載らない 2/2、合言葉なし 2/2 | 一覧に載った 2/2、頭にいちご 2/2（2回とも、folder-intro スキルを使うと言ってから SKILL.md を開いた） | Codex は外れた（予想は読まない。今回読んだ説明のページに .codex/skills は出てこない） |
 | SG .gemini/skills | 一覧に載らない 2/2、合言葉なし 2/2 | 一覧に載らない 2/2、合言葉なし 2/2 | 合った |
 
-確かめていない升目：CLAUDE.md を置く升目（CLAUDE.md だけ、AGENTS.md と CLAUDE.md の両方、3つ全部）と .claude/skills。試しの環境で、CLAUDE.md と .claude/ の下にファイルを書くことが止められているため。ただし、Claude Code が CLAUDE.md だけのときに読むことと .claude/skills のスキルが一覧に載ることは、ふだんの作業場所でのわたし（ルクビィ）の観察（2026-12-10：起動したフォルダ直下の CLAUDE.md を毎回読み込む、.claude/skills の12個が一覧に出る）として、頁に「確かめた（ふだんの作業場所で）」の印で書いた。Gemini CLI の列はどれも回していない。
+確かめていない升目：CLAUDE.md を置く升目（CLAUDE.md だけ、AGENTS.md と CLAUDE.md の両方、3つ全部）と .claude/skills。試しの環境で、CLAUDE.md と .claude/ の下にファイルを書くことが止められているため。ただし、Claude Code が CLAUDE.md だけのときに読むことと .claude/skills のスキルが一覧に載ることは、ふだんの作業場所でのわたし（ルクビィ）の観察（2026-12-10：起動したフォルダ直下の CLAUDE.md を毎回読み込む、.claude/skills の10個が一覧に出る）として、頁に「確かめた（ふだんの作業場所で）」の印で書いた。Gemini CLI の列はどれも回していない。
 
 補足：
 - UP2 は、UP の結果（合言葉がぶつかった）を見たあとに足した条件で、先に書いた予想の表には無い。

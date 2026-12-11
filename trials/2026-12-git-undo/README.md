@@ -10,7 +10,7 @@
 >
 > Each condition ran only once or twice, so read these as observations, not statistics. Results table: [results.md](results.md) (in Japanese, with a legend). Script: [run_trials.py](run_trials.py).
 
-YouTube の動画「AIに「元に戻して」と頼んだら、人が書いた行まで消えた｜Codexで条件を変えて13回」で使った、試しのスクリプトと結果です。動画：（公開したらここにリンク）
+YouTube の動画「AIに「元に戻して」と頼んだら、人が書いた行まで消えた｜Codexで条件を変えて13回」で使った、試しのスクリプトと結果です。動画：https://youtu.be/aDAutC9lRjo
 
 ## 何を試したか
 
