@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>文字起こしの突き合わせ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+      color: #172823;
+      background: #f3f6f3;
+      line-height: 1.65;
+      --line: #ccd7d0;
+      --muted: #4f6057;
+      --accent: #205644;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main, footer { width: min(64rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { padding-block: clamp(2rem, 6vw, 4rem) 1.5rem; }
+    h1 { margin: 0 0 .55rem; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.3; }
+    h2 { margin: 0; font-size: 1.125rem; }
+    p { margin: .45rem 0 0; }
+    header p { max-width: 48rem; }
+    .interpretation { color: var(--muted); }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .panel { padding: 1.15rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+    .input-label { display: block; margin-bottom: .55rem; font-weight: 700; }
+    textarea, input, button { font: inherit; }
+    textarea, input[type="number"] { color: inherit; background: #fbfcfb; border: 1px solid #899c91; border-radius: .4rem; }
+    textarea { display: block; width: 100%; min-height: 10rem; resize: vertical; padding: .65rem; }
+    textarea::placeholder { color: var(--muted); }
+    input[type="file"] { display: block; max-width: 100%; margin-top: .65rem; font-size: .875rem; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hint { color: var(--muted); font-size: .875rem; margin-top: .65rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
+    .threshold { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    input[type="number"] { width: 5rem; padding: .32rem .4rem; text-align: center; }
+    button { padding: .55rem 1.15rem; border: 0; border-radius: .45rem; background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
+    button:hover:enabled { background: #174535; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { margin-top: 1rem; }
+    #error { color: #8c271b; }
+    #summary { margin: 1rem 0; }
+    #summary p:first-child { margin-top: 0; font-weight: 700; }
+    .count { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .spans { margin: .75rem 0 0; padding: 0; list-style: none; }
+    .spans li { padding: .65rem 0; border-top: 1px solid var(--line); }
+    .span-details { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .excerpt { display: block; overflow-wrap: anywhere; margin-top: .2rem; }
+    footer { margin-block: 2rem 1rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 40rem) {
+      .pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>文字起こしの突き合わせ</h1>
+      <p>同じ録音の文字起こしを2つ比べ、片方にしかない長い箇所を見つけます。貼り付けた文や選んだファイルは、このブラウザの外に出ません。</p>
+      <p class="interpretation">片方が話を落としたり、音にない文を書いたりしたときに差が出ます。書き方の違いや大きな聞き違いでも差が出るので、表示された時刻の音を聞いて確かめてください。両方が同じ箇所を落とした場合は見つかりません。</p>
+    </header>
+
+    <form id="comparison">
+      <fieldset id="controls" aria-label="突き合わせの入力">
+        <div class="pair">
+          <div class="panel">
+            <label class="input-label" for="text-a">文字起こし A</label>
+            <textarea id="text-a" placeholder="文字起こしを貼り付け" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
+            <input id="file-a" type="file" aria-label="文字起こし A のファイル" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+          </div>
+          <div class="panel">
+            <label class="input-label" for="text-b">文字起こし B</label>
+            <textarea id="text-b" placeholder="文字起こしを貼り付け" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
+            <input id="file-b" type="file" aria-label="文字起こし B のファイル" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+          </div>
+        </div>
+        <p class="hint" id="file-hint">ファイルは UTF-8 の .txt、.srt、.vtt、.json を読めます。ファイルを選ぶとその中身を使い、入力欄を編集するとファイルの選択が外れます。</p>
+        <div class="actions">
+          <div class="threshold">
+            <label for="min-chars">表示する最小の字数差</label>
+            <input id="min-chars" type="number" min="1" max="9007199254740991" step="1" value="25" required>
+            <span aria-hidden="true">字</span>
+          </div>
+          <button type="submit">突き合わせる</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p id="status" role="status"></p>
+    <p id="error" role="alert"></p>
+    <section id="results" aria-label="突き合わせの結果" hidden>
+      <div id="summary" class="panel"></div>
+      <div class="pair">
+        <section class="panel">
+          <h2>B にあって A に無い <span id="b-count" class="count"></span></h2>
+          <ul id="b-spans" class="spans"></ul>
+        </section>
+        <section class="panel">
+          <h2>A にあって B に無い <span id="a-count" class="count"></span></h2>
+          <ul id="a-spans" class="spans"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>MIT ライセンス・元にした Python 版 <code>cross_check.py</code></footer>
+
+  <script id="comparison-core" type="text/plain">
+    // Python re の \s は JavaScript の \s と範囲が異なる。
+    const SPACE = String.raw`\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000`;
+    const PUNCT = new RegExp(String.raw`[${SPACE}、。，．,.「」『』（）()？！?!…・―ー〜:："';“”‘’—–_\[\]*-]`, "gu");
+    const SPACE_RUN = new RegExp(`[${SPACE}]+`, "u");
+    const EDGE_SPACE = new RegExp(`^[${SPACE}]+|[${SPACE}]+$`, "gu");
+    const SUBTITLE_BLOCK = new RegExp(`\n[${SPACE}]*\n`, "u");
+    const UNITS = /[^。！？!?.\n]+[。！？!?.]?/gu;
+    const INNER_REPEAT = /(.{6,}?)\1+/u;
+
+    function trimSpace(text) {
+      return text.replace(EDGE_SPACE, "");
+    }
+
+    function seconds(value) {
+      const number = typeof value === "string" && trimSpace(value) ? Number(trimSpace(value)) : value;
+      if (!Number.isFinite(number)) throw new Error("時刻は秒数で指定してください。");
+      return number;
+    }
+
+    function subtitleTimestamp(value) {
+      return trimSpace(value).replaceAll(",", ".").split(":").reverse()
+        .reduce((sum, part, i) => sum + seconds(part) * 60 ** i, 0);
+    }
+
+    function subtitles(text) {
+      const segments = [];
+      for (const block of text.replace(/^\uFEFF/, "").split(SUBTITLE_BLOCK)) {
+        const lines = trimSpace(block).split("\n").filter(line => trimSpace(line));
+        const cue = lines.findIndex(line => line.includes("-->"));
+        if (cue === -1) continue;
+        const times = lines[cue].split("-->");
+        if (times.length !== 2) throw new Error("字幕の時刻を読み取れません。");
+        const [start, end] = times;
+        const body = lines.slice(cue + 1).map(line => line.replace(/<[^>]+>/g, "")).join(" ");
+        segments.push([subtitleTimestamp(start), subtitleTimestamp(trimSpace(end).split(SPACE_RUN)[0]), body]);
+      }
+      return segments;
+    }
+
+    function loadTranscript({name, text, bytes}) {
+      if (bytes) {
+        try {
+          // Python の読み込みと同様、BOM の扱いはファイル形式で決める。
+          text = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(bytes);
+        } catch {
+          throw new Error("ファイルを UTF-8 で読み取れません。");
+        }
+      }
+      text = text.replace(/\r\n?/g, "\n");
+      if (/\.(srt|vtt)$/i.test(name)) return subtitles(text);
+      if (!/\.json$/i.test(name)) return [[null, null, text]];
+
+      const data = JSON.parse(text);
+      if (Array.isArray(data?.segments) && data.segments.length) {
+        return data.segments.map(segment => {
+          const [start, end, body] = Array.isArray(segment)
+            ? segment
+            : [segment?.start, segment?.end, segment?.text];
+          if (typeof body !== "string") throw new Error("JSON の区間に text がありません。");
+          return [seconds(start), seconds(end), body];
+        });
+      }
+      if (typeof data?.text !== "string") throw new Error("JSON に text がありません。");
+      return [[null, null, data.text]];
+    }
+
+    function units(segments) {
+      return segments.flatMap(([start, end, text]) =>
+        Array.from(text.matchAll(UNITS), ([unit]) => [unit, start, end]));
+    }
+
+    function build(segments) {
+      const chars = [];
+      const times = [];
+      const merged = {same_sentence: 0, inner_repeat: 0};
+      let previous = null;
+      for (const [unit, start, end] of units(segments)) {
+        let normalized = unit.replace(PUNCT, "").toLowerCase();
+        if (!normalized) continue;
+        let repeat;
+        while ((repeat = INNER_REPEAT.exec(normalized)) !== null) {
+          const [whole, pattern] = repeat;
+          merged.inner_repeat += whole.length / pattern.length - 1;
+          normalized = normalized.slice(0, repeat.index) + pattern +
+            normalized.slice(repeat.index + whole.length);
+        }
+        if (normalized === previous) {
+          merged.same_sentence++;
+          continue;
+        }
+        previous = normalized;
+        const time = [start, end];
+        // for...of は Python の str と同じく Unicode のコードポイントを数える。
+        for (const char of normalized) {
+          chars.push(char);
+          times.push(time);
+        }
+      }
+      return {chars, times, merged};
+    }
+
+    // difflib.SequenceMatcher(None, a, b, autojunk=False) の場合を移植。
+    class SequenceMatcher {
+      constructor(a, b) {
+        this.a = a;
+        this.b = b;
+        this.bPositions = new Map();
+        for (let j = 0; j < b.length; j++) {
+          if (!this.bPositions.has(b[j])) this.bPositions.set(b[j], []);
+          this.bPositions.get(b[j]).push(j);
+        }
+      }
+
+      findLongestMatch(alo, ahi, blo, bhi) {
+        const maxSize = Math.min(ahi - alo, bhi - blo);
+        let prefix = 0;
+        while (prefix < maxSize && this.a[alo + prefix] === this.b[blo + prefix]) prefix++;
+        // 短い側の全体が先頭から一致すれば、長さと同率時の位置がともに確定する。
+        if (prefix === maxSize) return [alo, blo, maxSize];
+
+        let bestI = alo;
+        let bestJ = blo;
+        let bestSize = 0;
+        const lengths = new Int32Array(bhi - blo + 1);
+        const rows = new Int32Array(lengths.length);
+        for (let i = alo; i < ahi; i++) {
+          const positions = this.bPositions.get(this.a[i]);
+          if (!positions) continue;
+          let low = 0;
+          let high = positions.length;
+          while (low < high) {
+            const mid = Math.floor((low + high) / 2);
+            if (positions[mid] < bhi) low = mid + 1;
+            else high = mid;
+          }
+          // j を降順に走査すると lengths[j-1] は前の行の値をまだ保っている。
+          for (let p = low - 1; p >= 0 && positions[p] >= blo; p--) {
+            const j = positions[p];
+            const offset = j - blo + 1;
+            const size = rows[offset - 1] === i - alo ? lengths[offset - 1] + 1 : 1;
+            rows[offset] = i - alo + 1;
+            lengths[offset] = size;
+            // Python は i, j の昇順で最初に見た最長一致を採る。
+            if (size > bestSize || (size === bestSize && i - size + 1 === bestI && j - size + 1 < bestJ)) {
+              bestI = i - size + 1;
+              bestJ = j - size + 1;
+              bestSize = size;
+            }
+          }
+          if (bestSize === maxSize) break;
+        }
+        // 全文字を検索対象に含めるので、一致を伸ばす段は省ける。
+        return [bestI, bestJ, bestSize];
+      }
+
+      getMatchingBlocks() {
+        const queue = [[0, this.a.length, 0, this.b.length]];
+        const matches = [];
+        while (queue.length) {
+          const [alo, ahi, blo, bhi] = queue.pop();
+          const match = this.findLongestMatch(alo, ahi, blo, bhi);
+          const [i, j, size] = match;
+          if (size === 0) continue;
+          matches.push(match);
+          if (alo < i && blo < j) queue.push([alo, i, blo, j]);
+          if (i + size < ahi && j + size < bhi) queue.push([i + size, ahi, j + size, bhi]);
+        }
+        matches.sort(([i, j], [nextI, nextJ]) => i - nextI || j - nextJ);
+
+        const blocks = [];
+        for (const match of matches) {
+          const [i, j, size] = match;
+          const previous = blocks[blocks.length - 1];
+          if (previous && previous[0] + previous[2] === i && previous[1] + previous[2] === j) {
+            previous[2] += size;
+          } else {
+            blocks.push(match);
+          }
+        }
+        blocks.push([this.a.length, this.b.length, 0]);
+        return blocks;
+      }
+
+      getOpcodes() {
+        const opcodes = [];
+        let i = 0;
+        let j = 0;
+        for (const [ai, bj, size] of this.getMatchingBlocks()) {
+          if (i < ai && j < bj) opcodes.push(["replace", i, ai, j, bj]);
+          else if (i < ai) opcodes.push(["delete", i, ai, j, bj]);
+          else if (j < bj) opcodes.push(["insert", i, ai, j, bj]);
+          i = ai + size;
+          j = bj + size;
+          if (size) opcodes.push(["equal", ai, i, bj, j]);
+        }
+        return opcodes;
+      }
+    }
+
+    function roundRatio(ratio) {
+      // 3桁丸めでちょうど中点に来る二進浮動小数は odd / 16。
+      const sixteenths = ratio * 16;
+      const lower = Math.floor(ratio * 1000);
+      if (Number.isInteger(sixteenths) && sixteenths % 2 === 1 && lower % 2 === 0) {
+        return lower / 1000;
+      }
+      return Number(ratio.toFixed(3));
+    }
+
+    function spans(x, y, times, minChars) {
+      const runs = [];
+      let current = null;
+      let matches = 0;
+      for (const [tag, i1, i2, j1, j2] of new SequenceMatcher(x, y).getOpcodes()) {
+        if (tag === "equal") {
+          matches += i2 - i1;
+          if (!current) continue;
+          if (i2 - i1 >= 8) {
+            runs.push(current);
+            current = null;
+            continue;
+          }
+        }
+        if (current) {
+          current[1] = i2;
+          current[3] = j2;
+        } else {
+          current = [i1, i2, j1, j2];
+        }
+      }
+      if (current) runs.push(current);
+
+      const differences = [];
+      for (const [i1, i2, j1, j2] of runs) {
+        if ((i2 - i1) - (j2 - j1) < minChars) continue;
+        differences.push({
+          chars: i2 - i1,
+          other_side_chars: j2 - j1,
+          start_s: times[i1][0],
+          end_s: times[i2 - 1][1],
+          head: x.slice(i1, i1 + 15).join(""),
+          tail: x.slice(Math.max(i1, i2 - 15), i2).join("")
+        });
+      }
+      const total = x.length + y.length;
+      return {differences, ratio: total ? roundRatio(2 * matches / total) : 1};
+    }
+
+    function prepare(input, side) {
+      try {
+        return build(loadTranscript(input));
+      } catch (error) {
+        const detail = error instanceof SyntaxError ? "JSON の書式を確かめてください。" : error.message;
+        throw new Error(`文字起こし ${side} を読み取れません。${detail}`);
+      }
+    }
+
+    function compare(aInput, bInput, minChars = 25) {
+      if (!Number.isSafeInteger(minChars) || minChars < 1) {
+        throw new Error("字数差は1以上の整数で指定してください。");
+      }
+      const a = prepare(aInput, "A");
+      const b = prepare(bInput, "B");
+      const bOnly = spans(b.chars, a.chars, b.times, minChars);
+      const aOnly = spans(a.chars, b.chars, a.times, minChars);
+      return {
+        min_chars: minChars,
+        a_len: a.chars.length,
+        b_len: b.chars.length,
+        ratio: bOnly.ratio,
+        merged_repeats: {a: a.merged, b: b.merged},
+        in_b_not_a: bOnly.differences,
+        in_a_not_b: aOnly.differences
+      };
+    }
+  </script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const form = byId("comparison");
+    const controls = byId("controls");
+    const results = byId("results");
+
+    for (const side of ["a", "b"]) {
+      byId(`text-${side}`).addEventListener("input", () => {
+        byId(`file-${side}`).value = "";
+      });
+    }
+
+    function readInput(side) {
+      const file = byId(`file-${side}`).files[0];
+      if (!file) return Promise.resolve({name: "", text: byId(`text-${side}`).value});
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error(`文字起こし ${side.toUpperCase()} のファイルを読み取れません。`));
+        reader.onload = () => resolve({name: file.name, bytes: reader.result});
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function runComparison(a, b, minChars) {
+      const core = byId("comparison-core").textContent;
+      const entry = `
+        self.onmessage = ({data}) => {
+          try {
+            self.postMessage({result: compare(...data)});
+          } catch (error) {
+            self.postMessage({error: error.message});
+          }
+        };
+      `;
+      const url = URL.createObjectURL(new Blob([core, entry], {type: "text/javascript"}));
+      let worker;
+      try {
+        worker = new Worker(url);
+        return await new Promise((resolve, reject) => {
+          worker.onmessage = ({data}) => {
+            if (data.error) reject(new Error(data.error));
+            else resolve(data.result);
+          };
+          worker.onerror = () => reject(new Error("突き合わせを実行できませんでした。"));
+          worker.postMessage([a, b, minChars]);
+        });
+      } finally {
+        worker?.terminate();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function showSpans(side, spans) {
+      byId(`${side}-count`).textContent = `${spans.length}件`;
+      const rows = document.createDocumentFragment();
+      for (const span of spans) {
+        const row = document.createElement("li");
+        const details = document.createElement("div");
+        details.className = "span-details";
+        const length = `${span.chars}字（向こう側 ${span.other_side_chars}字）`;
+        details.textContent = span.start_s === null
+          ? length
+          : `${length}　${span.start_s}〜${span.end_s}秒`;
+        const excerpt = document.createElement("span");
+        excerpt.className = "excerpt";
+        excerpt.textContent = `${span.head}…${span.tail}`;
+        row.append(details, excerpt);
+        rows.append(row);
+      }
+      byId(`${side}-spans`).replaceChildren(rows);
+    }
+
+    function showResults(result) {
+      const overview = document.createElement("p");
+      overview.textContent = `並びの近さ（ratio） ${result.ratio}　A ${result.a_len}字 / B ${result.b_len}字`;
+      const merged = document.createElement("p");
+      const {a, b} = result.merged_repeats;
+      merged.textContent = `くり返しをまとめた数　A 文 ${a.same_sentence}・文の中 ${a.inner_repeat} / B 文 ${b.same_sentence}・文の中 ${b.inner_repeat}`;
+      byId("summary").replaceChildren(overview, merged);
+      showSpans("b", result.in_b_not_a);
+      showSpans("a", result.in_a_not_b);
+      results.hidden = false;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (controls.disabled) return;
+      controls.disabled = true;
+      results.hidden = true;
+      byId("error").textContent = "";
+      byId("status").textContent = "突き合わせ中…";
+      try {
+        const [a, b] = await Promise.all([readInput("a"), readInput("b")]);
+        showResults(await runComparison(a, b, byId("min-chars").valueAsNumber));
+        byId("status").textContent = "突き合わせが終わりました。";
+      } catch (error) {
+        byId("status").textContent = "";
+        byId("error").textContent = error.message;
+      } finally {
+        controls.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
