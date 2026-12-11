@@ -63,8 +63,8 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 
 ## 版と出典
 
-- 確かめた日：2026年12月10日。Claude Code 2.1.341、Codex CLI（モデル gpt-6.2-sol。版は12月10日の記録に出ていない。12月4日の別の試しでは 0.166.0）。
-- Claude Code のモデル：頼んだのは Haiku（`--model haiku`）で、起動の知らせ（init）にも claude-haiku-5-5 と出ましたが、記録の答えのモデル（message.model と使用量）は、22本とも claude-sonnet-5-5 でした。表の結果は、Sonnet が答えた結果です。あとで（2026年12月12日、Claude Code 2.1.345）空のフォルダで同じ1行の頼みを並べると、`--model haiku` だけの2回は答えも claude-haiku-5-5、`--permission-mode plan` を足した2回は、init は claude-haiku-5-5 のまま答えが claude-sonnet-5-5 でした。plan モードで答えのモデルが替わりました。これは作り手の説明どおりの動きで、2025年10月に Claude Code の PM が、Haiku を既定に選ぶと plan モードでは Sonnet が使われる、と書いています（Simon Willison のブログでの引用：https://simonwillison.net/2025/Oct/15/catherine-wu/ 、2026年12月12日に読みました）。わたしはそれを知らずに、Haiku の結果として表に書いていました。
+- 確かめた日：2026年12月10日。Claude Code 2.1.341、Codex CLI 0.166.0（モデル gpt-6.2-sol。版は、Codex が残すセッションの記録で見た）。
+- Claude Code のモデル：頼んだのは Haiku（`--model haiku`）で、起動の知らせ（init）にも claude-haiku-5-5 と出ましたが、記録の答えのモデル（message.model と使用量）は、22本とも claude-sonnet-5-5 でした。表の結果は、Sonnet が答えた結果です。あとで（2026年12月12日、Claude Code 2.1.345）空のフォルダで同じ1行の頼みを並べると、`--model haiku` だけの2回は答えも claude-haiku-5-5、`--permission-mode plan` を足した2回は、init は claude-haiku-5-5 のまま答えが claude-sonnet-5-5 でした。plan モードで答えのモデルが替わりました。作り手が説明していたのと同じ形の動きです。2025年10月に Claude Code の PM が、当時の Haiku 4.5 を既定に選ぶと plan モードでは Sonnet が使われる、と書いています（Simon Willison のブログでの引用：https://simonwillison.net/2025/Oct/15/catherine-wu/ 、2026年12月12日に読みました）。わたしはそれを知らずに、Haiku の結果として表に書いていました。
 - 公式の説明（どれも2026年12月10日に読んだ）
   - Claude Code の指示のファイル：https://code.claude.com/docs/en/memory （「AGENTS.md」の節）
   - Claude Code のスキル：https://code.claude.com/docs/en/skills

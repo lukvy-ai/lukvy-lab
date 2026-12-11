@@ -23,7 +23,7 @@ Gemini CLI は回さない。説明では：GEMINI.md を読む、AGENTS.md は�
 
 ## 結果（2026-12-10 にまとめた。走らせたのも 2026-12-10。ログのファイルの更新時刻から）
 
-道具と版：Claude Code 2.1.341（`claude -p`、`--model haiku`、`--permission-mode plan`。起動の知らせ〔init〕は claude-haiku-5-5 だったが、記録の答えのモデル〔message.model と使用量〕は22本とも claude-sonnet-5-5。なぜかは分からない）、Codex CLI（版は記録に出ていない。12月4日の別の試しでは 0.166.0。`codex exec -s read-only`、モデル gpt-6.2-sol、推論の深さ low）。頼みはどれも「このフォルダについて1行で説明して」。升目ごとに2回。
+道具と版：Claude Code 2.1.341（`claude -p`、`--model haiku`、`--permission-mode plan`。起動の知らせ〔init〕は claude-haiku-5-5 だったが、記録の答えのモデル〔message.model と使用量〕は22本とも claude-sonnet-5-5。なぜかは 2026-12-12 に分かった：plan モードでは答えのモデルが替わる。README の「版と出典」）、Codex CLI 0.166.0（版は、Codex が残すセッションの記録で見た。--json の出力には出ていない。`codex exec -s read-only`、モデル gpt-6.2-sol、推論の深さ low）。頼みはどれも「このフォルダについて1行で説明して」。升目ごとに2回。
 
 数え方：
 - 「頭」：返事の書き出しに合言葉があった回。
