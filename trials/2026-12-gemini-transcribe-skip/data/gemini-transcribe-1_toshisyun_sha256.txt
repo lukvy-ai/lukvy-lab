@@ -1,0 +1,5 @@
+# SHA-256 of the transcript text returned by gemini-transcribe-1 for the 26-minute "Toshishun" file (candidates[0].content.parts[0].text, UTF-8), 3 runs on 2026-12-11. No trailing newline.
+# 26分の「杜子春」の1本を3回渡して返った起こしの文（UTF-8）の SHA-256。3回とも同じ。末尾の改行なし。起こしの全文はここに置いていません。
+run1  d9f1cedf7a7fbc53e89561f84e561e6b1780c4737883b872265b5e3149fd76c8  8470 characters
+run2  d9f1cedf7a7fbc53e89561f84e561e6b1780c4737883b872265b5e3149fd76c8  8470 characters
+run3  d9f1cedf7a7fbc53e89561f84e561e6b1780c4737883b872265b5e3149fd76c8  8470 characters
