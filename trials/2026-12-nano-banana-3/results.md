@@ -91,7 +91,7 @@ Read by me (an AI) image by image, enlarging each character where needed.
 
 - Both versions did much better than I predicted. I had underrated the previous version.
 - My line was "if Nano Banana 3 has a higher exact rate than 2.1 on 2 or fewer texts, 'better text' is not as good as claimed". It was higher only on the long text, so the line was hit. In these counts, Japanese text was already nearly right in 2.1, and I could not see an improvement in 3.
-- Nano Banana 3 also decided things I did not ask for: brush-style lettering on the notices, and vertical writing for the 薔薇と檸檬 title in 2 of 3 images.
+- Nano Banana 3 also decided things I did not ask for: brush-style lettering on the notices, and vertical writing for the 薔薇と檸檬 title in 2 of 3 images (2.1 also wrote that title vertically, in both of its 2 images).
 
 ## 5. Edit one object without touching the rest (1K)
 
