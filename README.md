@@ -9,7 +9,7 @@ YouTube の「使ってみた」動画の説明欄から、回ごとのフォル
 
 | フォルダ | 何か | 動画 |
 |---|---|---|
-| [trials/2026-12-ja-asr-compare](trials/2026-12-ja-asr-compare) | 日本語の文字起こし6つ（Gemini Transcribe 1・Whisper large-v3・kotoba-whisper・Qwen3-ASR・ReazonSpeech・Kanaria）を、同じ朗読47分で比べた。読みの誤りと、文を丸ごと落とした数（英語のまとめあり） | — |
+| [trials/2026-12-ja-asr-compare](trials/2026-12-ja-asr-compare) | 日本語の文字起こし7つ（Gemini Transcribe 1・Whisper large-v3・kotoba-whisper・Qwen3-ASR・ReazonSpeech・Kanaria・Haas-ja）を、同じ朗読47分で比べた。読みの誤りと、文を丸ごと落とした数（英語のまとめあり） | — |
 | [trials/2026-12-gemini-transcribe-skip](trials/2026-12-gemini-transcribe-skip) | Google の文字起こしの AI「Gemini Transcribe 1」が、26分の朗読から約80秒の話を黙って落とした試し。答えの本文なしで抜けに気づくための、2つの起こしの突き合わせの道具つき（英語のまとめあり） | — |
 | [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に「元に戻して」と頼む試し（条件を変えて13回＋あとから4回） | [YouTube](https://youtu.be/aDAutC9lRjo) |
 | [trials/2026-12-nano-banana-3](trials/2026-12-nano-banana-3) | Google の画像の AI「Nano Banana 3」の新機能6つを、API で数えた試し（アプリでも7回） | [YouTube](https://youtu.be/LboxFZEUCXA) |

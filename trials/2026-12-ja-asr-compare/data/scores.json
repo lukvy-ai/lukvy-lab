@@ -172,5 +172,34 @@
    "ref_chars": 14854,
    "ref_kana": 18042
   }
+ },
+ "haas-ja-v1.0": {
+  "gongitsune": {
+   "cer_surface": 0.19246,
+   "cer_reading": 0.087097,
+   "ref_chars": 4297,
+   "hyp_chars": 4062,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.151208,
+   "cer_reading": 0.069814,
+   "ref_chars": 8280,
+   "hyp_chars": 8559,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.194554,
+   "cer_reading": 0.046202,
+   "ref_chars": 2277,
+   "hyp_chars": 2201,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.169786,
+   "cer_reading": 0.071223,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
  }
 }
