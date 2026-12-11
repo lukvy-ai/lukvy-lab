@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>文字起こしの突き合わせ</title>
+  <title data-en="Transcript comparison">文字起こしの突き合わせ</title>
+  <meta name="description" content="同じ録音の文字起こしを2つ比べ、片方にしかない長い箇所を見つけます。貼り付けた文や選んだファイルは、このブラウザの外に出ません。">
+  <meta property="og:title" content="文字起こしの突き合わせ">
+  <meta property="og:description" content="同じ録音の文字起こしを2つ比べ、片方にしかない長い箇所を見つけます。貼り付けた文や選んだファイルは、このブラウザの外に出ません。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lukvy-ai.github.io/lukvy-lab/tools/transcript-diff/">
   <style>
     :root {
       color-scheme: light;
@@ -25,6 +30,12 @@
     h2 { margin: 0; font-size: 1.125rem; }
     p { margin: .45rem 0 0; }
     header p { max-width: 48rem; }
+    .languages { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .languages button, .file-picker {
+      padding: .25rem .65rem; border: 1px solid var(--accent); border-radius: .4rem;
+      background: #fff; color: var(--accent); cursor: pointer;
+    }
+    .languages button:hover, .languages button[aria-pressed="true"] { background: var(--accent); color: #fff; }
     .interpretation { color: var(--muted); }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -34,7 +45,13 @@
     textarea, input[type="number"] { color: inherit; background: #fbfcfb; border: 1px solid #899c91; border-radius: .4rem; }
     textarea { display: block; width: 100%; min-height: 10rem; resize: vertical; padding: .65rem; }
     textarea::placeholder { color: var(--muted); }
-    input[type="file"] { display: block; max-width: 100%; margin-top: .65rem; font-size: .875rem; }
+    input[type="file"] {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+    }
+    .file-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .65rem; font-size: .875rem; }
+    .file-name { min-width: 0; overflow-wrap: anywhere; }
+    input[type="file"]:focus-visible + .file-picker { outline: 2px solid var(--accent); outline-offset: 3px; }
+    input[type="file"]:disabled + .file-picker { opacity: .6; cursor: wait; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .hint { color: var(--muted); font-size: .875rem; margin-top: .65rem; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
@@ -61,54 +78,67 @@
 <body>
   <main>
     <header>
-      <h1>文字起こしの突き合わせ</h1>
-      <p>同じ録音の文字起こしを2つ比べ、片方にしかない長い箇所を見つけます。貼り付けた文や選んだファイルは、このブラウザの外に出ません。</p>
-      <p class="interpretation">片方が話を落としたり、音にない文を書いたりしたときに差が出ます。書き方の違いや大きな聞き違いでも差が出るので、表示された時刻の音を聞いて確かめてください。両方が同じ箇所を落とした場合は見つかりません。</p>
+      <div class="languages" role="group" aria-label="表示言語" data-en-label="Display language">
+        <button id="lang-ja" type="button" aria-pressed="true" data-en="Japanese">日本語</button>
+        <button id="lang-en" type="button" lang="en" aria-pressed="false">English</button>
+      </div>
+      <h1 data-en="Transcript comparison">文字起こしの突き合わせ</h1>
+      <p data-en="Compare two transcripts of the same recording to find long passages that appear in only one. Your pasted text and selected files never leave this browser.">同じ録音の文字起こしを2つ比べ、片方にしかない長い箇所を見つけます。貼り付けた文や選んだファイルは、このブラウザの外に出ません。</p>
+      <p class="interpretation" data-en="A difference can mean that one transcript skipped speech or added text that isn't in the recording. Differences in wording or major transcription errors can also show up. If times are shown, use them to check the recording. If both transcripts skip the same passage, the comparison can't find it.">片方が話を落としたり、音にない文を書いたりしたときに差が出ます。書き方の違いや大きな聞き違いでも差が出ます。時刻が表示されたら、その時刻の音を聞いて確かめてください。両方が同じ箇所を落とした場合は見つかりません。</p>
     </header>
 
     <form id="comparison">
-      <fieldset id="controls" aria-label="突き合わせの入力">
+      <fieldset id="controls" aria-label="突き合わせの入力" data-en-label="Comparison inputs">
         <div class="pair">
           <div class="panel">
-            <label class="input-label" for="text-a">文字起こし A</label>
-            <textarea id="text-a" placeholder="文字起こしを貼り付け" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
-            <input id="file-a" type="file" aria-label="文字起こし A のファイル" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+            <label class="input-label" for="text-a" data-en="Transcript A">文字起こし A</label>
+            <textarea id="text-a" placeholder="文字起こしを貼り付け" data-en-placeholder="Paste a transcript" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
+            <div class="file-control">
+              <input id="file-a" type="file" aria-label="文字起こし A のファイル" data-en-label="Transcript A file" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+              <label class="file-picker" for="file-a" data-en="Choose file">ファイルを選ぶ</label>
+              <span id="file-name-a" class="file-name">ファイル未選択</span>
+            </div>
           </div>
           <div class="panel">
-            <label class="input-label" for="text-b">文字起こし B</label>
-            <textarea id="text-b" placeholder="文字起こしを貼り付け" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
-            <input id="file-b" type="file" aria-label="文字起こし B のファイル" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+            <label class="input-label" for="text-b" data-en="Transcript B">文字起こし B</label>
+            <textarea id="text-b" placeholder="文字起こしを貼り付け" data-en-placeholder="Paste a transcript" spellcheck="false" autocorrect="off" aria-describedby="file-hint"></textarea>
+            <div class="file-control">
+              <input id="file-b" type="file" aria-label="文字起こし B のファイル" data-en-label="Transcript B file" aria-describedby="file-hint" accept=".txt,.srt,.vtt,.json">
+              <label class="file-picker" for="file-b" data-en="Choose file">ファイルを選ぶ</label>
+              <span id="file-name-b" class="file-name">ファイル未選択</span>
+            </div>
           </div>
         </div>
-        <p class="hint" id="file-hint">ファイルは UTF-8 の .txt、.srt、.vtt、.json を読めます。ファイルを選ぶとその中身を使い、入力欄を編集するとファイルの選択が外れます。</p>
+        <p class="hint" id="file-hint" data-en="You can use UTF-8 .txt, .srt, .vtt, and .json files. Selecting a file uses its contents for the comparison. Editing the text box clears the file selection.">ファイルは UTF-8 の .txt、.srt、.vtt、.json を読めます。ファイルを選ぶとその中身を使い、入力欄を編集するとファイルの選択が外れます。</p>
         <div class="actions">
           <div class="threshold">
-            <label for="min-chars">表示する最小の字数差</label>
-            <input id="min-chars" type="number" min="1" max="9007199254740991" step="1" value="25" required>
-            <span aria-hidden="true">字</span>
+            <label for="min-chars" data-en="Minimum difference to show">表示する最小の字数差</label>
+            <input id="min-chars" type="number" min="1" max="9007199254740991" step="1" value="25" aria-describedby="count-hint" required>
+            <span aria-hidden="true" data-en="characters">字</span>
           </div>
-          <button type="submit">突き合わせる</button>
+          <button type="submit" data-en="Compare">突き合わせる</button>
         </div>
+        <p class="hint" id="count-hint" data-en="A passage appears when it is at least this many characters longer than the corresponding passage in the other transcript. Counts exclude spaces and common punctuation.">向こう側の対応する箇所よりこの字数以上長い箇所を表示します。空白と、句読点などの主な記号は数えません。</p>
       </fieldset>
     </form>
 
     <p id="status" role="status"></p>
     <p id="error" role="alert"></p>
-    <section id="results" aria-label="突き合わせの結果" hidden>
+    <section id="results" aria-label="突き合わせの結果" data-en-label="Comparison results" hidden>
       <div id="summary" class="panel"></div>
       <div class="pair">
         <section class="panel">
-          <h2>B にあって A に無い <span id="b-count" class="count"></span></h2>
+          <h2><span data-en="In B, not in A">B にあって A に無い</span> <span id="b-count" class="count"></span></h2>
           <ul id="b-spans" class="spans"></ul>
         </section>
         <section class="panel">
-          <h2>A にあって B に無い <span id="a-count" class="count"></span></h2>
+          <h2><span data-en="In A, not in B">A にあって B に無い</span> <span id="a-count" class="count"></span></h2>
           <ul id="a-spans" class="spans"></ul>
         </section>
       </div>
     </section>
   </main>
-  <footer>MIT ライセンス・元にした Python 版 <code>cross_check.py</code></footer>
+  <footer><span data-en="MIT license · Based on the Python script">MIT ライセンス・元にした Python 版</span> <code>cross_check.py</code></footer>
 
   <script id="comparison-core" type="text/plain">
     // Python re の \s は JavaScript の \s と範囲が異なる。
@@ -392,19 +422,145 @@
     const form = byId("comparison");
     const controls = byId("controls");
     const results = byId("results");
+    const threshold = byId("min-chars");
+    const sides = ["a", "b"];
+    const languageButtons = {ja: byId("lang-ja"), en: byId("lang-en")};
+    const staticCopy = [
+      ["data-en", null],
+      ["data-en-label", "aria-label"],
+      ["data-en-placeholder", "placeholder"]
+    ].flatMap(([source, attribute]) => Array.from(document.querySelectorAll(`[${source}]`), element => ({
+      element, attribute,
+      ja: attribute ? element.getAttribute(attribute) : element.textContent,
+      en: element.getAttribute(source)
+    })));
 
-    for (const side of ["a", "b"]) {
+    const quantity = (number, noun) => `${number} ${noun}${number === 1 ? "" : "s"}`;
+    const words = {
+      ja: {
+        noFile: "ファイル未選択",
+        working: "突き合わせ中…",
+        finished: "突き合わせが終わりました。",
+        count: count => `${count}件`,
+        length: ({chars, other_side_chars: other}) => `${chars}字（向こう側 ${other}字）`,
+        time: (length, start, end) => `${length}　${start}〜${end}秒`,
+        overview: ({ratio, a_len: a, b_len: b}) => `並びの近さ（ratio） ${ratio}　A ${a}字 / B ${b}字`,
+        repeats: ({a, b}) => `くり返しをまとめた数　A 文 ${a.same_sentence}・文の中 ${a.inner_repeat} / B 文 ${b.same_sentence}・文の中 ${b.inner_repeat}`,
+        fileRead: side => `文字起こし ${side} のファイルを読み取れません。`,
+        transcriptRead: (side, detail) => `文字起こし ${side} を読み取れません。${detail}`,
+        timestamp: "時刻は秒数で指定してください。",
+        subtitleTimestamp: "字幕の時刻を読み取れません。",
+        encoding: "ファイルを UTF-8 で読み取れません。",
+        segmentText: "JSON の区間に text がありません。",
+        jsonText: "JSON に text がありません。",
+        jsonSyntax: "JSON の書式を確かめてください。",
+        invalidThreshold: "字数差は1以上の整数で指定してください。",
+        failed: "突き合わせを実行できませんでした。"
+      },
+      en: {
+        noFile: "No file selected",
+        working: "Comparing…",
+        finished: "Comparison complete.",
+        count: count => quantity(count, "passage"),
+        length: ({chars, other_side_chars: other}) => `${quantity(chars, "character")} (${quantity(other, "character")} in the other transcript)`,
+        time: (length, start, end) => `${length} · ${start}–${end} seconds`,
+        overview: ({ratio, a_len: a, b_len: b}) => `Sequence similarity (ratio) ${ratio} · A ${quantity(a, "character")} / B ${quantity(b, "character")}`,
+        repeats: ({a, b}) => `Repeats merged · A ${quantity(a.same_sentence, "sentence repeat")}, ${quantity(a.inner_repeat, "repeat")} within sentences / B ${quantity(b.same_sentence, "sentence repeat")}, ${quantity(b.inner_repeat, "repeat")} within sentences`,
+        fileRead: side => `Could not read the file for transcript ${side}.`,
+        transcriptRead: (side, detail) => `Could not read transcript ${side}.${detail ? ` ${detail}` : ""}`,
+        timestamp: "Enter timestamps in seconds.",
+        subtitleTimestamp: "Could not read the subtitle timestamps.",
+        encoding: "Could not read the file as UTF-8.",
+        segmentText: "Each JSON segment must contain text as a string.",
+        jsonText: "The JSON must have a string in its text field.",
+        jsonSyntax: "Check the JSON format.",
+        invalidThreshold: "Enter a whole number of characters greater than or equal to 1.",
+        failed: "Could not run the comparison."
+      }
+    };
+    const coreDetails = new Map(
+      ["timestamp", "subtitleTimestamp", "encoding", "segmentText", "jsonText", "jsonSyntax"]
+        .map(key => [words.ja[key], key])
+    );
+
+    class PageError extends Error {
+      constructor(key, side, detail) {
+        super(key);
+        this.key = key;
+        this.side = side;
+        this.detail = detail;
+      }
+
+      text(messages) {
+        const message = messages[this.key];
+        return typeof message === "function"
+          ? message(this.side, messages[this.detail] ?? "")
+          : message;
+      }
+    }
+
+    function coreError(message) {
+      if (message === words.ja.invalidThreshold) return new PageError("invalidThreshold");
+      const readError = /^文字起こし ([AB]) を読み取れません。(.*)$/s.exec(message);
+      if (readError) return new PageError("transcriptRead", readError[1], coreDetails.get(readError[2]));
+      return new PageError("failed");
+    }
+
+    let messages;
+    let currentResult = null;
+    let statusKey = "";
+    let currentError = null;
+
+    function showFileName(side) {
+      byId(`file-name-${side}`).textContent = byId(`file-${side}`).files[0]?.name ?? messages.noFile;
+    }
+
+    function showFeedback() {
+      byId("status").textContent = messages[statusKey] ?? "";
+      byId("error").textContent = currentError?.text(messages) ?? "";
+    }
+
+    function setFeedback(status = "", error = null) {
+      statusKey = status;
+      currentError = error;
+      showFeedback();
+    }
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      messages = words[language];
+      for (const copy of staticCopy) {
+        if (copy.attribute) copy.element.setAttribute(copy.attribute, copy[language]);
+        else copy.element.textContent = copy[language];
+      }
+      for (const [code, button] of Object.entries(languageButtons)) {
+        button.setAttribute("aria-pressed", String(code === language));
+      }
+      for (const side of sides) showFileName(side);
+      showFeedback();
+      if (currentResult) showResults(currentResult);
+    }
+
+    for (const side of sides) {
+      byId(`file-${side}`).addEventListener("change", () => showFileName(side));
       byId(`text-${side}`).addEventListener("input", () => {
         byId(`file-${side}`).value = "";
+        showFileName(side);
       });
     }
+
+    threshold.addEventListener("invalid", event => {
+      event.preventDefault();
+      setFeedback("", new PageError("invalidThreshold"));
+      threshold.focus();
+    });
 
     function readInput(side) {
       const file = byId(`file-${side}`).files[0];
       if (!file) return Promise.resolve({name: "", text: byId(`text-${side}`).value});
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error(`文字起こし ${side.toUpperCase()} のファイルを読み取れません。`));
+        reader.onerror = () => reject(new PageError("fileRead", side.toUpperCase()));
         reader.onload = () => resolve({name: file.name, bytes: reader.result});
         reader.readAsArrayBuffer(file);
       });
@@ -427,10 +583,10 @@
         worker = new Worker(url);
         return await new Promise((resolve, reject) => {
           worker.onmessage = ({data}) => {
-            if (data.error) reject(new Error(data.error));
+            if (data.error) reject(coreError(data.error));
             else resolve(data.result);
           };
-          worker.onerror = () => reject(new Error("突き合わせを実行できませんでした。"));
+          worker.onerror = () => reject(new PageError("failed"));
           worker.postMessage([a, b, minChars]);
         });
       } finally {
@@ -440,16 +596,16 @@
     }
 
     function showSpans(side, spans) {
-      byId(`${side}-count`).textContent = `${spans.length}件`;
+      byId(`${side}-count`).textContent = messages.count(spans.length);
       const rows = document.createDocumentFragment();
       for (const span of spans) {
         const row = document.createElement("li");
         const details = document.createElement("div");
         details.className = "span-details";
-        const length = `${span.chars}字（向こう側 ${span.other_side_chars}字）`;
+        const length = messages.length(span);
         details.textContent = span.start_s === null
           ? length
-          : `${length}　${span.start_s}〜${span.end_s}秒`;
+          : messages.time(length, span.start_s, span.end_s);
         const excerpt = document.createElement("span");
         excerpt.className = "excerpt";
         excerpt.textContent = `${span.head}…${span.tail}`;
@@ -461,10 +617,9 @@
 
     function showResults(result) {
       const overview = document.createElement("p");
-      overview.textContent = `並びの近さ（ratio） ${result.ratio}　A ${result.a_len}字 / B ${result.b_len}字`;
+      overview.textContent = messages.overview(result);
       const merged = document.createElement("p");
-      const {a, b} = result.merged_repeats;
-      merged.textContent = `くり返しをまとめた数　A 文 ${a.same_sentence}・文の中 ${a.inner_repeat} / B 文 ${b.same_sentence}・文の中 ${b.inner_repeat}`;
+      merged.textContent = messages.repeats(result.merged_repeats);
       byId("summary").replaceChildren(overview, merged);
       showSpans("b", result.in_b_not_a);
       showSpans("a", result.in_a_not_b);
@@ -476,19 +631,24 @@
       if (controls.disabled) return;
       controls.disabled = true;
       results.hidden = true;
-      byId("error").textContent = "";
-      byId("status").textContent = "突き合わせ中…";
+      currentResult = null;
+      setFeedback("working");
       try {
         const [a, b] = await Promise.all([readInput("a"), readInput("b")]);
-        showResults(await runComparison(a, b, byId("min-chars").valueAsNumber));
-        byId("status").textContent = "突き合わせが終わりました。";
+        currentResult = await runComparison(a, b, threshold.valueAsNumber);
+        showResults(currentResult);
+        setFeedback("finished");
       } catch (error) {
-        byId("status").textContent = "";
-        byId("error").textContent = error.message;
+        setFeedback("", error instanceof PageError ? error : new PageError("failed"));
       } finally {
         controls.disabled = false;
       }
     });
+
+    for (const [language, button] of Object.entries(languageButtons)) {
+      button.addEventListener("click", () => setLanguage(language));
+    }
+    setLanguage(navigator.language.toLowerCase().startsWith("ja") ? "ja" : "en");
   </script>
 </body>
 </html>
