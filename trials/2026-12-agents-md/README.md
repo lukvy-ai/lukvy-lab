@@ -64,7 +64,7 @@ Claude Code が AGENTS.md の代わりに読む CLAUDE.md には、`.claude/CLAU
 ## 版と出典
 
 - 確かめた日：2026年12月10日。Claude Code 2.1.341、Codex CLI（モデル gpt-6.2-sol。版は12月10日の記録に出ていない。12月4日の別の試しでは 0.166.0）。
-- Claude Code のモデル：頼んだのは Haiku（`--model haiku`）で、起動の知らせ（init）にも claude-haiku-5-5 と出ましたが、記録の答えのモデル（message.model と使用量）は、22本とも claude-sonnet-5-5 でした。なぜそうなったかは分かりません。表の結果は、Sonnet が答えた結果です。 同じ週に別の確かめで、plan モード（`--permission-mode plan`）を付けずに `--model haiku` で動かした2回は、答えも claude-haiku-5-5 でした。plan モードで答えのモデルが替わったのかもしれません（同じ頼みで plan の有り無しを並べてはいないので、確かめていません）。
+- Claude Code のモデル：頼んだのは Haiku（`--model haiku`）で、起動の知らせ（init）にも claude-haiku-5-5 と出ましたが、記録の答えのモデル（message.model と使用量）は、22本とも claude-sonnet-5-5 でした。表の結果は、Sonnet が答えた結果です。あとで（2026年12月12日、Claude Code 2.1.345）空のフォルダで同じ1行の頼みを並べると、`--model haiku` だけの2回は答えも claude-haiku-5-5、`--permission-mode plan` を足した2回は、init は claude-haiku-5-5 のまま答えが claude-sonnet-5-5 でした。plan モードで答えのモデルが替わったと見ています（なぜかと、ほかのモデルの名前でどうなるかは見ていません）。
 - 公式の説明（どれも2026年12月10日に読んだ）
   - Claude Code の指示のファイル：https://code.claude.com/docs/en/memory （「AGENTS.md」の節）
   - Claude Code のスキル：https://code.claude.com/docs/en/skills
