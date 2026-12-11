@@ -10,6 +10,8 @@ YouTube の「使ってみた」動画の説明欄から、回ごとのフォル
 | フォルダ | 何か | 動画 |
 |---|---|---|
 | [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に「元に戻して」と頼む試し（条件を変えて13回＋あとから4回） | [YouTube](https://youtu.be/aDAutC9lRjo) |
+| [trials/2026-12-nano-banana-3](trials/2026-12-nano-banana-3) | Google の画像の AI「Nano Banana 3」の新機能6つを、API で数えた試し（アプリでも7回） | [YouTube](https://youtu.be/LboxFZEUCXA) |
+| [trials/2026-12-agents-md](trials/2026-12-agents-md) | AGENTS.md・CLAUDE.md・GEMINI.md・スキルの置き場を、Claude Code・Codex・Gemini CLI のどれが読むかの早見表（公式の説明と、手元で2回ずつ確かめた結果） | — |
 
 ## 試しの中身について
 
