@@ -1,0 +1,24 @@
+{
+ "model": "gemini-transcribe-1",
+ "request": "Gemini API generateContent, audio file only (no prompt), generationConfig.audioTranscriptionConfig = {\"languageCodes\": [\"ja-JP\"]}",
+ "input": "one file per work: make_audio.py joined/<work>.wav",
+ "date": "2026-12-11",
+ "note": "The full transcripts are not published here. SHA-256 of the UTF-8 text of each transcript, its length, and the wall-clock seconds including upload (not recorded for yonendowa1).",
+ "items": {
+  "gongitsune": {
+   "sha256": "ed7d0d67b001bbd9e76b7dbac522ef5907c13c63fb1ec0f199cfdfc49c505dc8",
+   "chars": 4259,
+   "sec": 15.16
+  },
+  "toshisyun": {
+   "sha256": "d9f1cedf7a7fbc53e89561f84e561e6b1780c4737883b872265b5e3149fd76c8",
+   "chars": 8470,
+   "sec": 18.101
+  },
+  "yonendowa1": {
+   "sha256": "c71f30e77b09e6be6de4aaf9035bde9918217c7411ab999244722e6d4d3c2960",
+   "chars": 2326,
+   "sec": null
+  }
+ }
+}

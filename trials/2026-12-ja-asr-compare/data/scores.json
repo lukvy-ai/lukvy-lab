@@ -1,0 +1,176 @@
+{
+ "whisper-large-v3": {
+  "gongitsune": {
+   "cer_surface": 0.250175,
+   "cer_reading": 0.052218,
+   "ref_chars": 4297,
+   "hyp_chars": 4483,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.189493,
+   "cer_reading": 0.106288,
+   "ref_chars": 8280,
+   "hyp_chars": 8645,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.220466,
+   "cer_reading": 0.050509,
+   "ref_chars": 2277,
+   "hyp_chars": 2302,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.211795,
+   "cer_reading": 0.083527,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ },
+ "kotoba-whisper-v2.0": {
+  "gongitsune": {
+   "cer_surface": 0.292995,
+   "cer_reading": 0.105242,
+   "ref_chars": 4297,
+   "hyp_chars": 4056,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.252415,
+   "cer_reading": 0.159859,
+   "ref_chars": 8280,
+   "hyp_chars": 8036,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.287659,
+   "cer_reading": 0.120204,
+   "ref_chars": 2277,
+   "hyp_chars": 2072,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.269557,
+   "cer_reading": 0.139231,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ },
+ "qwen3-asr-1.7b": {
+  "gongitsune": {
+   "cer_surface": 0.262974,
+   "cer_reading": 0.098185,
+   "ref_chars": 4297,
+   "hyp_chars": 4066,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.280435,
+   "cer_reading": 0.150646,
+   "ref_chars": 8280,
+   "hyp_chars": 8451,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.226175,
+   "cer_reading": 0.072435,
+   "ref_chars": 2277,
+   "hyp_chars": 2200,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.267066,
+   "cer_reading": 0.125152,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ },
+ "reazonspeech-k2-v2": {
+  "gongitsune": {
+   "cer_surface": 0.371887,
+   "cer_reading": 0.23871,
+   "ref_chars": 4297,
+   "hyp_chars": 3364,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.234662,
+   "cer_reading": 0.143427,
+   "ref_chars": 8280,
+   "hyp_chars": 7915,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.401405,
+   "cer_reading": 0.259593,
+   "ref_chars": 2277,
+   "hyp_chars": 1714,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.299919,
+   "cer_reading": 0.186066,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ },
+ "gemini-transcribe-1": {
+  "gongitsune": {
+   "cer_surface": 0.210379,
+   "cer_reading": 0.053427,
+   "ref_chars": 4297,
+   "hyp_chars": 4024,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.180918,
+   "cer_reading": 0.123005,
+   "ref_chars": 8280,
+   "hyp_chars": 8084,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.223101,
+   "cer_reading": 0.030149,
+   "ref_chars": 2277,
+   "hyp_chars": 2234,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.195907,
+   "cer_reading": 0.090733,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ },
+ "kanaria-v1.0": {
+  "gongitsune": {
+   "cer_surface": 0.196183,
+   "cer_reading": 0.078831,
+   "ref_chars": 4297,
+   "hyp_chars": 4100,
+   "ref_kana": 4960
+  },
+  "toshisyun": {
+   "cer_surface": 0.155072,
+   "cer_reading": 0.069339,
+   "ref_chars": 8280,
+   "hyp_chars": 8463,
+   "ref_kana": 10528
+  },
+  "yonendowa1": {
+   "cer_surface": 0.191041,
+   "cer_reading": 0.028974,
+   "ref_chars": 2277,
+   "hyp_chars": 2195,
+   "ref_kana": 2554
+  },
+  "_all": {
+   "cer_surface": 0.172479,
+   "cer_reading": 0.066234,
+   "ref_chars": 14854,
+   "ref_kana": 18042
+  }
+ }
+}
