@@ -38,6 +38,10 @@
     .languages button:hover, .languages button[aria-pressed="true"] { background: var(--accent); color: #fff; }
     .interpretation { color: var(--muted); }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .example { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1rem; }
+    .example .hint { flex: 1 1 20rem; margin: 0; }
+    .example button { border: 1px solid var(--accent); background: #fff; color: var(--accent); }
+    .example button:hover:enabled { background: var(--accent); color: white; }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .panel { padding: 1.15rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
     .input-label { display: block; margin-bottom: .55rem; font-weight: 700; }
@@ -69,6 +73,7 @@
     .spans li { padding: .65rem 0; border-top: 1px solid var(--line); }
     .span-details { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
     .excerpt { display: block; overflow-wrap: anywhere; margin-top: .2rem; }
+    footer a { color: var(--accent); }
     footer { margin-block: 2rem 1rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
     @media (max-width: 40rem) {
       .pair { grid-template-columns: 1fr; }
@@ -89,6 +94,10 @@
 
     <form id="comparison">
       <fieldset id="controls" aria-label="突き合わせの入力" data-en-label="Comparison inputs">
+        <div class="example">
+          <p class="hint" id="example-description" data-en="B is an excerpt from Whisper’s transcript of the reading of Toshishun. A uses the same excerpt with the passage that Gemini Transcribe 1 skipped (about 80 seconds of audio) removed.">B は朗読『杜子春』の Whisper による文字起こしの一部です。A は同じ文から、試しで Gemini Transcribe 1 が落とした約80秒分を抜いて作りました。</p>
+          <button id="load-example" type="button" aria-describedby="example-description" data-en="Try an example">例で試す</button>
+        </div>
         <div class="pair">
           <div class="panel">
             <label class="input-label" for="text-a" data-en="Transcript A">文字起こし A</label>
@@ -138,7 +147,19 @@
       </div>
     </section>
   </main>
-  <footer><span data-en="MIT license · Based on the Python script">MIT ライセンス・元にした Python 版</span> <code>cross_check.py</code></footer>
+  <footer>
+    <span data-en="MIT license · Based on the Python script">MIT ライセンス・元にした Python 版</span> <code>cross_check.py</code>
+    · <a href="https://github.com/lukvy-ai/lukvy-lab/tree/main/tools/transcript-diff" data-en="How to use this tool">この道具の使い方</a>
+    · <a href="https://github.com/lukvy-ai/lukvy-lab/tree/main/trials/2026-12-gemini-transcribe-skip" data-en="Experiment behind this tool">この道具を作るもとになった試しの記録</a>
+  </footer>
+
+  <script id="example-transcript" type="application/json">
+[
+    "突春はこのお客たちを相手に毎日酒盛りを開きました。その酒盛りのまた盛んなことは、なかなか口には尽くされません。ごくかいつまんだだけをお話しても、突春は金の杯に西洋から来た武道士を組んで、天竺丸の魔法使いが刀を飲んでみせる芸に見とれていると、その周りには二十人の女たちが、十人は翡翠の蓮の花を、十人は芽のうの牡丹の花を、いずれも紙に飾りながら、笛や琴を不思議白く奏しているという景色なのです。しかし、いくら大金持ちでもお金には再現がありますから、さすがに贅沢化の突春も、一年二年と経つうちにはだんだん貧乏になりだしました。そうすると、人間は白情なもので、きのうまでは毎日来た友達も、きょうは門の前を通ってさえ挨拶ひとつしていきません。ましてとうとう三年目の春、また突春が以前のとおり一文なしになってみると、広い洛陽の都の中にも、彼に宿を貸そうという家は一件もなくなってしまいました。いや、宿を貸すどころか、今では湾に一杯の水も恵んでくれるものはないのです。そこで彼は、ある日の夕方、もう一度、あの楽屋に、楽屋の西の門の下へ行って、ぼんやり空を眺めながら、途方に暮れて立っていました。すると、やはり昔のように、片目すがめの老人が、どこからか姿をあらわして、お前は何を考えているのだ、と声をかけるではありませんか。突春は、老人の顔を見ると、恥ずかしそうに下を向いたまま、しばらくは返事もしませんでした。が、老人は、その日も親切そうに、同じ言葉を繰り返しますから、こちらも、私は、今夜寝るところもないので、どうしたものかと考えているのです、と恐ろ恐ろ返事をしました。そうか、それはかわいそうだな。では、俺が、いいことを一つ教えてやろう。今、この夕日の中へ立って、お前の鍵が地に移ったら、その胸にあたるところを、夜中に掘ってみるがいい。きっと、車にいっぱいの黄金が埋まっているはずだから。",
+    "老人は、こう言ったと思うと、今度もまた、人混みの中へ、かき消すように隠れてしまいました。突瞬は、その翌日から、たちまち、天下第一の大金持ちに帰りました。と同時に、相変わらず、し放題な贅沢をし始めました。庭に咲いているボタンの花、その中に眠っている白くじゃく、それから、刀を飲んでみせる天竺から来た魔法使い、すべてが昔の通りなのです。ですから、車にいっぱいあった、あのおびただしい黄金も、また、三年ばかり経つうちには、すっかりなくなってしまいました。おまえは、なにを考えているのだ。片目すがめの老人は、三度突瞬の前へ来て、同じことを問いかけました。もちろん、彼はその時も、洛陽の西の門の下に、細々と霞を破っている三日月の光を眺めながら、ぼんやり、たたずんでいたのです。私ですか?私は、今夜、寝るところもないのです。私は、今夜、寝るところもないのです。私は、今夜、寝るところもないのです。私は、今夜、寝るところもないのです。私は、今夜、寝るところもないので、どうしようかと思っているのです。そうか、それは、かわいそうだな。では、おれが、よいことを教えてやろう。いま、この夕日の中へ立って、おまえの貝が、地に移ったら、その腹にあたるところを、夜中に掘ってみるがいい。きっと、車にいっぱいの…。",
+    "老人が、ここまで言いかけると、突瞬は、急に手をあげて、その言葉を遮りました。いや、お金は、もういらないのです。金は、もういらないのです。金は、もういらないのです。金は、もういらないのです。金は、もういらないのです。金は、もういらないのです。ははあ。では、贅沢をするには、とうとう飽きてしまったと見えるな。老人は、いぶかしそうな目つきをしながら、じっと、突瞬の顔を見つめました。なに、贅沢に飽きたのじゃありません。人間というものに、愛想が尽きたのです。突瞬は、不平そうな顔をしながら、つけんどんに、こう言いました。それは、おもしろいな。どうして、また、人間に、愛想が尽きたのだ。人間は、みな、悪情です。私が、大金持ちになったときには、世辞も、追悼もしますけれど、いったん、貧乏になって、ごらんなさい。やさしい顔さえもして、見せはしません。そんなことを、考えると、たとい、もう一度、大金持ちになったところが、何にもならないような、気がするのです。老人は、突瞬の言葉を聞くと、急に、にやにや、笑い出しました。そうか。いや、おまえは、若い者ににあわず、関心に、もののわかる男だ。では、これからは、貧乏をしても、安らかに暮らしていくつもりか。突瞬は、ちょいと、ためらいました。が、すぐに、思い切った目を上げると、訴えるように、老人の顔を見ながら、それも、今の私にはできません。ですから、私は、あなたの弟子になって、禅術の修行をしたいと思うのです。いいえ、隠してはいけません。あなたは、道徳の高い、先人でしょう。先人でなければ、一夜のうちに私を、天下第一の大金持ちにすることはできないはずです。どうか、私の先生になって、不思議な禅術を教えて下さい。老人は、眉を潜めたまま、しばらくは黙って、何事か考えているようでしたが、やがて、また、にっこり笑いながら、いかにも、俺は、我備山に住んでいる、鉄管師という先人だ。はじめ、お前の顔を見たとき、どこか、物分りが良さそうだったから、二度まで大金持ちにしてやったのだが、それほど先人になりたければ、俺の弟子に取り立ててやろう、と、心よく願いを入れてくれました。突瞬は、喜んだの、喜ばないのに、喜ばないの、ではありません。老人の言葉が、まだ終わらないうちに、彼は、大地に額をつけて、何度も鉄管師にお辞儀をしました。いや、そう、お礼などは言ってもらうまい。いくら俺の弟子にしたところが、立派な先人になれるか、なれないかは、お前次第で決まることだからな。が、ともかくも、まず俺と一緒に、我備山の奥へ来てみるがいい。"
+]
+  </script>
 
   <script id="comparison-core" type="text/plain">
     // Python re の \s は JavaScript の \s と範囲が異なる。
@@ -439,6 +460,7 @@
     const words = {
       ja: {
         noFile: "ファイル未選択",
+        exampleLoaded: "例を入力しました。「突き合わせる」を押してください。",
         working: "突き合わせ中…",
         finished: "突き合わせが終わりました。",
         count: count => `${count}件`,
@@ -459,6 +481,7 @@
       },
       en: {
         noFile: "No file selected",
+        exampleLoaded: "Example loaded. Press Compare to see the difference.",
         working: "Comparing…",
         finished: "Comparison complete.",
         count: count => quantity(count, "passage"),
@@ -548,6 +571,20 @@
         showFileName(side);
       });
     }
+
+    byId("load-example").addEventListener("click", () => {
+      const [before, omitted, after] = JSON.parse(byId("example-transcript").textContent);
+      byId("text-a").value = before + after;
+      byId("text-b").value = before + omitted + after;
+      for (const side of sides) {
+        byId(`file-${side}`).value = "";
+        showFileName(side);
+      }
+      threshold.value = threshold.defaultValue;
+      currentResult = null;
+      results.hidden = true;
+      setFeedback("exampleLoaded");
+    });
 
     threshold.addEventListener("invalid", event => {
       event.preventDefault();
