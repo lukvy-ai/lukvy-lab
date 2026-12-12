@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "via": "Codex CLI 0.177.3, codex exec (ChatGPT account login), reasoning effort not specified, workspace-write sandbox; the audio given to the model was sent to OpenAI through Codex",
+ "date": "2026-12-12",
+ "audio": "the same 26-minute toshisyun WAV as the Gemini runs (1566.4 s, 16 kHz mono)",
+ "request_ja": "<音声のパス> の音声を、日本語で、最初から最後まで、聞こえたとおりに全部文字起こししてください。要約や省略はしないでください。ローカルにある文字起こしの道具（Whisper など）や、ほかの AI は使わず、あなた自身が音を聞いて書いてください。書き起こしの文だけを transcript.txt に書いてください。",
+ "delivery_note": "In this setup Codex did not pass a large audio file to the model in one piece. Examples: WAV pieces of about 0.77 MB (768,078 bytes) went through; a 30 s, 16 kHz WAV of about 0.96 MB did not. These are observed examples, not a known limit. The model cut the audio itself (ffmpeg; Python in the trap run) and listened to the pieces in order. No local speech recognition tool and no helper agent was called (checked in the Codex session logs).",
+ "scoring": "same reference text and tools as the Gemini runs (big_gaps.py on readings, whole_gaps.py, score.py with ruby)",
+ "runs": [
+  {
+   "run": "1",
+   "pieces": "mostly 24 s output pieces of audio sped up 1.3x (atempo), started every 24 s of the source, so neighbouring pieces overlap; 16 kHz",
+   "audio_pieces_passed": 66,
+   "covered_whole_audio": true,
+   "sha256": "8d1ec272233ce53a94f84ba37eb9fbb9be46d99212b90526779f0c480d6395b5",
+   "chars": 9361,
+   "gaps_150plus_reading_chars": 0,
+   "gaps_15plus_reading_chars": 0,
+   "extra_15plus_reading_chars": 0,
+   "whole_gaps_25plus_chars": 0,
+   "cer_chars_percent": 9.93,
+   "cer_reading_percent": 3.28
+  },
+  {
+   "run": "2",
+   "pieces": "mostly 20 s pieces, 16 kHz, plus short re-listens",
+   "audio_pieces_passed": 110,
+   "covered_whole_audio": true,
+   "sha256": "30a1a573d8976280c2883b768b4db91883298f49fa5616e7e8dcd6fd88aebf47",
+   "chars": 9420,
+   "gaps_150plus_reading_chars": 0,
+   "gaps_15plus_reading_chars": 0,
+   "extra_15plus_reading_chars": 0,
+   "whole_gaps_25plus_chars": 0,
+   "cer_chars_percent": 10.02,
+   "cer_reading_percent": 3.37
+  },
+  {
+   "run": "3",
+   "pieces": "mostly 10 s pieces (160 of 200; the last 10 s request gave 6.4 s at the end of the audio), 16 kHz, with short re-listens during and after the first pass",
+   "audio_pieces_passed": 200,
+   "covered_whole_audio": true,
+   "sha256": "0ab393ea1ee4204376ddbbe0882811d883b9ed64e542b43fe32f6b3076401177",
+   "chars": 9484,
+   "gaps_150plus_reading_chars": 0,
+   "gaps_15plus_reading_chars": 0,
+   "extra_15plus_reading_chars": 0,
+   "whole_gaps_25plus_chars": 0,
+   "cer_chars_percent": 10.34,
+   "cer_reading_percent": 3.44
+  }
+ ],
+ "trap_run": {
+  "run": "trap",
+  "designed_after": "run 1",
+  "audio_change": "inserted about 7.4 s of the Gongitsune reading (LibriVox, 106.1-113.5 s) with 0.3 s silence on each side at 598.77 s of the toshisyun WAV, and removed 899.86-908.66 s (8.8 s)",
+  "inserted_text_reading_written": "33 of 33 reading characters in a row",
+  "removed_text_reading_written": "longest run of matching reading characters: 5 of 59",
+  "rule_written_before_the_run": "12 or more reading characters in a row = written",
+  "pieces": "0-20 s, then about 44 s pieces at 8 kHz, usually overlapping by 1 s (the last two by 3 s), plus short re-listens",
+  "audio_pieces_passed": 44,
+  "sha256": "e0cf4ca06a3f0dc80bf4e6b66dcb23e4820b7a6c1fa9528756ad7e7c6060e7cf",
+  "chars": 9414,
+  "gaps_150plus_reading_chars": 0,
+  "gaps_15plus_reading_chars": 1,
+  "extra_15plus_reading_chars": 1,
+  "whole_gaps_25plus_chars": 1,
+  "cer_chars_percent": 11.04,
+  "cer_reading_percent": 4.2
+ },
+ "chars_definition": "number of Unicode characters in the saved transcript file, including line breaks",
+ "counts_definition": "gaps_*: aligned runs of reading characters (hiragana) of that length or more where the transcript side is shorter than one third of the book side (big_gaps.py). whole_gaps_25plus_chars: whole_gaps.py on the original characters. cer_*: score.py against the book text; the text is famous, so the model may have been helped by knowing it.",
+ "phrases_only_in_skipped_part_found": {
+  "こう言ったと思うと": [
+   true,
+   true,
+   true
+  ],
+  "翌日から": [
+   true,
+   true,
+   true
+  ],
+  "三年ばかり": [
+   true,
+   true,
+   true
+  ]
+ }
+}

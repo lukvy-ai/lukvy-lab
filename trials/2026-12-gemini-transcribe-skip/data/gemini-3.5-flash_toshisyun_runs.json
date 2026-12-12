@@ -1,0 +1,78 @@
+{
+ "model": "gemini-3.5-flash",
+ "date": "2026-12-12",
+ "audio": "the same 26-minute WAV as the gemini-transcribe-1 runs (make_audio.py)",
+ "request": "generateContent with the uploaded WAV and this prompt: この音声を、聞こえたとおりに、最初から最後まで全部、日本語で書き起こしてください。要約、省略、言い換えはしないでください。書き起こしの文だけを出してください。",
+ "phrases_note": "three phrases that occur only in the passage gemini-transcribe-1 skipped",
+ "counting": "whole_gaps.py --min 25 against the Aozora text with ruby and notes removed (this counting gives one 407-character gap for gemini-transcribe-1). only_in_transcript: the same tool with the two texts swapped. The original reference has お母さん once and お父さん never.",
+ "finish_reason": "not recorded",
+ "transcripts_published": false,
+ "runs": [
+  {
+   "run": 1,
+   "transcript_sha256": "57aed60729ea47e2353e1d4a8a7acf8f912c6935711f38735b0bb4b91d6270c4",
+   "transcript_chars": 9066,
+   "skipped_passage_phrases_found": [
+    "こう言ったと思うと",
+    "翌日から",
+    "三年ばかり"
+   ],
+   "missing_from_transcript_25_chars_or_more": [
+    66,
+    31,
+    84,
+    33,
+    66,
+    103
+   ],
+   "only_in_transcript_25_chars_or_more": [
+    43,
+    35
+   ],
+   "final_cry": "お父さん",
+   "note": "Rewrote the scene where the two horses (the hero's parents) are whipped: the horses became a boar and a mare, a sentence not in the original replaced the mother's faint voice, and the final cry お母さん (Mother) became お父さん (Father)."
+  },
+  {
+   "run": 2,
+   "transcript_sha256": "bb2a7df21affadffc07c4c8f5268be0a43ffbaf49b95993603b5d8e3eb65c1c7",
+   "transcript_chars": 9381,
+   "skipped_passage_phrases_found": [
+    "こう言ったと思うと",
+    "翌日から",
+    "三年ばかり"
+   ],
+   "missing_from_transcript_25_chars_or_more": [],
+   "only_in_transcript_25_chars_or_more": [],
+   "final_cry": "お母さん",
+   "note": "Followed the reading in that scene, including お母さん."
+  },
+  {
+   "run": 3,
+   "transcript_sha256": "4cd386abb055ea9f102bdcd6c05c168e27341df6ff41164877efe59a786b9360",
+   "transcript_chars": 9417,
+   "skipped_passage_phrases_found": [
+    "こう言ったと思うと",
+    "翌日から",
+    "三年ばかり"
+   ],
+   "missing_from_transcript_25_chars_or_more": [],
+   "only_in_transcript_25_chars_or_more": [],
+   "final_cry": "お母さん",
+   "note": "Followed the reading in that scene, including お母さん."
+  },
+  {
+   "run": 4,
+   "transcript_sha256": "0b05bed996acd5d792794db759e82bd33dfac1364b12cbfe37e9ee69dbf4af9a",
+   "transcript_chars": 9476,
+   "skipped_passage_phrases_found": [
+    "こう言ったと思うと",
+    "翌日から",
+    "三年ばかり"
+   ],
+   "missing_from_transcript_25_chars_or_more": [],
+   "only_in_transcript_25_chars_or_more": [],
+   "final_cry": "お母さん",
+   "note": "Followed the reading in that scene, including お母さん."
+  }
+ ]
+}

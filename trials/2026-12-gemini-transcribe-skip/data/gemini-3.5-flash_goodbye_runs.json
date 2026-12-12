@@ -1,0 +1,26 @@
+{
+ "model": "gemini-3.5-flash",
+ "date": "2026-12-12",
+ "audio": "the 39-minute WAV of Dazai's \"Good-bye\" described in gemini-transcribe-1_goodbye.json",
+ "request": "generateContent with the uploaded WAV and this prompt: この音声を、聞こえたとおりに、最初から最後まで全部、日本語で書き起こしてください。要約、省略、言い換えはしないでください。書き起こしの文だけを出してください。",
+ "counting": "whole_gaps.py --min 25 against the Aozora text (13 chapters, ruby and notes removed). only_in_transcript: the same tool with the two texts swapped.",
+ "finish_reason": "not recorded",
+ "transcripts_published": false,
+ "runs": [
+  {
+   "run": 1,
+   "transcript_sha256": "0718d66d01d1a64462c6b700acbb4c274f6c2468022d30445060c5acdd0bbc63",
+   "transcript_chars": 13868,
+   "passage_skipped_by_gemini_transcribe_1": "transcribed",
+   "missing_from_transcript_25_chars_or_more": [
+    122,
+    37
+   ],
+   "missing_passages_start_seconds_in_whisper_transcript": [
+    1873.1,
+    2284.1
+   ],
+   "only_in_transcript_25_chars_or_more": []
+  }
+ ]
+}

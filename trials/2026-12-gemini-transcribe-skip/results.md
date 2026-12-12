@@ -1,6 +1,6 @@
 # 数の表と比べ方（Gemini Transcribe 1 の抜けの試し）
 
-[README.md](README.md) の裏付けです。日付はどれも2026年12月11日です。
+[README.md](README.md) の裏付けです。日付は、ことわりの無い所は2026年12月11日です。
 
 ## 音
 
@@ -95,3 +95,32 @@
 ## Whisper large-v3 の設定
 
 faster-whisper の `WhisperModel('large-v3', device='cuda', compute_type='float16')` で、`transcribe(audio, language='ja', beam_size=5)`。ほかは既定です。26分の1本を、切らずに渡しました。
+
+## 2作品目：グッド・バイ（39分。2026年12月12日）
+
+- 音：LibriVox の13節の mp3（https://archive.org/details/good-bye_um_librivox 、CC0 1.0、杜子春と同じ読み手）を16kHz モノラルにし、頭と終わりの決まり文句と、13節の終わりの「未完」を切って、節ごとに2秒の無音を後ろに足して1本につないだ。39分22秒（2361.8秒）。節ごとの切り目（秒）は [data/gemini-transcribe-1_goodbye.json](data/gemini-transcribe-1_goodbye.json)。節の見出しの読み（「変心（一）」など）は音に残り、本文には無い。
+- 本文：青空文庫の図書カード258（新字新仮名）から、ルビと注を外した13章（句読点と空白を外して12,582字）。20字以上の同じ並びが2回出る所は無い。抜けの直前の台詞と、抜けた所の最後の台詞は、どちらも「じゃないの。」で終わる（抜けた所の中にも、もう1つある）。
+- 渡し方：Gemini Transcribe 1 は杜子春と同じ（generateContent、言語の ja-JP だけ）。3.5 Flash は杜子春と同じ頼みの文、Whisper large-v3 は杜子春と同じ設定で1本で渡した。どれも1回。
+
+| 起こし | 本文と比べた25字以上の抜け（whole_gaps.py） | 起こしにだけある25字以上（同じ道具で、本文と起こしを入れ替えた） |
+|---|---|---|
+| Gemini Transcribe 1 | 1か所：2,268字（「田島は敵の意外の鋭鋒に」から「そんなにうまくも無いじゃないの」まで） | 0 |
+| Gemini 3.5 Flash | 2か所：122字（「こりゃもう駄目かも知れない」から「寒気を覚えた」まで）と37字（「といういかにも力のありそうな男」から「雑誌社のものですけど」まで） | 0 |
+| Whisper large-v3（1本で渡した） | 0 | 0 |
+
+- Gemini Transcribe 1 の返事：finishReason は STOP、出力のトークン数は6,997（入力の音のトークンは59,045）。
+- 抜けの時刻（Whisper の段の時刻）：Gemini Transcribe 1 の抜けは736.6〜1158.1秒（cross_check.py が Whisper と突き合わせて出した時刻。見出しの「行進」の（三）の読みから）。3.5 Flash の2か所は、1873.1秒からと2284.1秒から。
+
+| A | B | B にあって A に無い（cross_check.py、25字以上） | A にあって B に無い |
+|---|---|---|---|
+| Gemini Transcribe 1 | Whisper large-v3（1本） | 1件：2,233字（抜けた所） | 0件 |
+| Gemini Transcribe 1 | Kanaria v1.0 | 1件：2,209字（抜けた所） | 0件 |
+| Gemini 3.5 Flash | Whisper large-v3（1本） | 2件：118字・37字（3.5 Flash が落とした所） | 0件 |
+| Gemini 3.5 Flash | Kanaria v1.0 | 2件：131字・34字（3.5 Flash が落とした所） | 0件 |
+
+## 英語の朗読：The Stolen White Elephant（38分。2026年12月12日）
+
+- 音：LibriVox の朗読（https://archive.org/details/twainwhiteelephant 、Public Domain Mark 1.0、読み手1人）を16kHz モノラルにし、頭と終わりの決まり文句を切った。38分33秒（2313.2秒）。
+- 本文：Project Gutenberg #3181（https://www.gutenberg.org/ebooks/3181 ）。句読点と空白を外し、小文字にそろえて30,576字。
+- Gemini Transcribe 1（言語の en-US だけ、1回）：本文と比べた25字以上の抜けは0（whole_gaps.py）。
+- cross_check.py で Whisper large-v3（1本）と突き合わせると、B にあって A に無い25字以上が8件、A にあって B に無い25字以上が3件。どれも、Gemini の抜け（本文と比べた25字以上）ではない。

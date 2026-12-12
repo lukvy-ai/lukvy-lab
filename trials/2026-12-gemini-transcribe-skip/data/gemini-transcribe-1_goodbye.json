@@ -1,0 +1,97 @@
+{
+ "model": "gemini-transcribe-1",
+ "date": "2026-12-12",
+ "runs": 1,
+ "request": "generateContent with the uploaded WAV; audio transcription with languageCodes [\"ja-JP\"] only (the same request as the Toshishun runs)",
+ "audio": {
+  "source": "https://archive.org/details/good-bye_um_librivox",
+  "license": "CC0 1.0",
+  "build": "13 LibriVox mp3 sections -> 16 kHz mono WAV -> each section cut to [start, end] seconds below (the LibriVox intro and outro and the closing 未完 removed; the section headings such as 変心（一） are kept) -> each section followed by 2 s of silence, joined in order into one file",
+  "duration_seconds": 2361.8,
+  "cuts_seconds": {
+   "goodbye_01_dazai": [
+    17.4,
+    222.4
+   ],
+   "goodbye_02_dazai": [
+    4.2,
+    187.9
+   ],
+   "goodbye_03_dazai": [
+    4.2,
+    193.1
+   ],
+   "goodbye_04_dazai": [
+    4.2,
+    154.8
+   ],
+   "goodbye_05_dazai": [
+    4.2,
+    187
+   ],
+   "goodbye_06_dazai": [
+    4.2,
+    199.5
+   ],
+   "goodbye_07_dazai": [
+    4.2,
+    164.5
+   ],
+   "goodbye_08_dazai": [
+    4.2,
+    201.4
+   ],
+   "goodbye_09_dazai": [
+    4.2,
+    160.1
+   ],
+   "goodbye_10_dazai": [
+    4.2,
+    185.8
+   ],
+   "goodbye_11_dazai": [
+    4.2,
+    171
+   ],
+   "goodbye_12_dazai": [
+    4.2,
+    178.4
+   ],
+   "goodbye_13_dazai": [
+    4.2,
+    197.7
+   ]
+  }
+ },
+ "reference": "Aozora Bunko card 258 (https://www.aozora.gr.jp/cards/000035/card258.html), 13 chapters, ruby and notes removed; 12,582 characters without punctuation and spaces; no run of 20 or more characters appears twice",
+ "transcript_sha256": "e11ebe7557635a35bc780ac2af89b44e0c6d44a79d5e8127a1e44c45d6f7511f",
+ "transcript_chars": 10957,
+ "transcript_note": "SHA-256 of candidates[0].content.parts[0].text (UTF-8, no trailing newline). The transcript text is not published.",
+ "finishReason": "STOP",
+ "usageMetadata": {
+  "promptTokenCount": 59045,
+  "candidatesTokenCount": 6997,
+  "totalTokenCount": 66042,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 59045
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "gaps_25_chars_or_more": [
+  {
+   "reference_chars": 2268,
+   "transcript_chars": 0,
+   "from": "田島は敵の意外の鋭鋒にたじろぎながらも",
+   "to": "そんなにうまくも無いじゃないの",
+   "seconds_in_whisper_transcript": [
+    736.6,
+    1158.1
+   ]
+  }
+ ],
+ "only_in_transcript_25_chars_or_more": [],
+ "whisper_large_v3_gaps_25_chars_or_more": 0
+}
