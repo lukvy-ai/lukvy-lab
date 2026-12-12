@@ -1,0 +1,53 @@
+[
+ {
+  "run": "run1",
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "promptTokenCount": 39160,
+   "candidatesTokenCount": 5298,
+   "totalTokenCount": 44458,
+   "promptTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 39160
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-transcribe-1"
+ },
+ {
+  "run": "run2",
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "promptTokenCount": 39160,
+   "candidatesTokenCount": 5298,
+   "totalTokenCount": 44458,
+   "promptTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 39160
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-transcribe-1"
+ },
+ {
+  "run": "run3",
+  "finishReason": "STOP",
+  "usageMetadata": {
+   "promptTokenCount": 39160,
+   "candidatesTokenCount": 5298,
+   "totalTokenCount": 44458,
+   "promptTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 39160
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-transcribe-1"
+ }
+]
