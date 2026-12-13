@@ -7,6 +7,8 @@ Usage / 使い方:
   python3 transcribe.py toshishun.wav --lang ja-JP --json answer.json > transcript.txt
 What it sends (same as in this test): the audio file only (no prompt text), uploaded with the Files API, and
 generationConfig.audioTranscriptionConfig = {"languageCodes": ["ja-JP"]}. Nothing else is set.
+With --word-timestamp, {"wordTimestamp": true} is added (the word times are in the --json answer,
+candidates[0].content.parts[].audioTranscription.words). 語ごとの時刻を返させるときは --word-timestamp を付ける。
 The uploaded file is deleted from the Files API at the end.
 """
 import argparse, json, mimetypes, os, sys, time, urllib.request
@@ -46,12 +48,13 @@ def upload(path, key):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('audio'); p.add_argument('--lang', default='ja-JP'); p.add_argument('--json')
+    p.add_argument('--word-timestamp', action='store_true')
     a = p.parse_args()
     key = os.environ.get('GEMINI_API_KEY') or sys.exit('set GEMINI_API_KEY')
     f, mime = upload(Path(a.audio), key)
     try:
         body = {'contents': [{'parts': [{'fileData': {'mimeType': mime, 'fileUri': f['uri']}}]}],
-                'generationConfig': {'audioTranscriptionConfig': {'languageCodes': [a.lang]}}}
+                'generationConfig': {'audioTranscriptionConfig': {'languageCodes': [a.lang], **({'wordTimestamp': True} if a.word_timestamp else {})}}}
         d = json.loads(call('POST', f'{BASE}/v1beta/models/{MODEL}:generateContent', key, body, timeout=600)[1])
         if a.json:
             Path(a.json).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')

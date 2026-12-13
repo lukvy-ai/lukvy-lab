@@ -1,0 +1,137 @@
+{
+ "note": "gemini-transcribe-1 through generateContent, audioTranscriptionConfig = {languageCodes: [ja-JP]} (+ wordTimestamp: true where noted). No mode was set. Transcript texts are not included; SHA-256 is of the transcript text file as saved.",
+ "word_timestamp_repeats": [
+  {
+   "date": "2026-12-12",
+   "audio": "toshishun.wav (26 min)",
+   "word_timestamp": true,
+   "transcript_sha256": "e0cc253271df463dc4c39c4004406425bafc35dbb3a1c51857b3d52294db4b82",
+   "finishReason": "STOP",
+   "three_phrases_found": "3/3",
+   "words": 8530,
+   "largest_gap_s": [
+    3.62,
+    676.46,
+    680.08
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "toshishun.wav (26 min)",
+   "word_timestamp": true,
+   "transcript_sha256": "e0cc253271df463dc4c39c4004406425bafc35dbb3a1c51857b3d52294db4b82",
+   "finishReason": "STOP",
+   "three_phrases_found": "3/3",
+   "words": 8530,
+   "largest_gap_s": [
+    3.62,
+    676.46,
+    680.08
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "toshishun.wav (26 min)",
+   "word_timestamp": true,
+   "transcript_sha256": "e0cc253271df463dc4c39c4004406425bafc35dbb3a1c51857b3d52294db4b82",
+   "finishReason": "STOP",
+   "three_phrases_found": "3/3",
+   "words": 8530,
+   "largest_gap_s": [
+    3.62,
+    676.46,
+    680.08
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "goodbye (39 min)",
+   "word_timestamp": true,
+   "transcript_sha256": "3d9bba2e5859a454f3c44323f9c7cd3ff00c6c67e25082b060c92d738b80bd62",
+   "finishReason": "STOP",
+   "gaps_25plus_vs_original": 0,
+   "words": 12368
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "goodbye (39 min)",
+   "word_timestamp": true,
+   "transcript_sha256": "3d9bba2e5859a454f3c44323f9c7cd3ff00c6c67e25082b060c92d738b80bd62",
+   "finishReason": "STOP",
+   "gaps_25plus_vs_original": 0,
+   "words": 12368
+  }
+ ],
+ "silence_gap": [
+  {
+   "date": "2026-12-13",
+   "audio": "gap60.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "6425d4057bd7140ff75a2a5af619744415dd5fb8b0d8c69fdcfa86e86b4fef17",
+   "chars_without_punctuation": 98,
+   "A_phrases_found": "4/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP"
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "gap60.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "6425d4057bd7140ff75a2a5af619744415dd5fb8b0d8c69fdcfa86e86b4fef17",
+   "chars_without_punctuation": 98,
+   "A_phrases_found": "4/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP"
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "gap60.wav",
+   "word_timestamp": true,
+   "transcript_sha256": "1d768608d3c73141d14d49e1dc265cd12cafccc0b1d59878a503c5944f380880",
+   "chars_without_punctuation": 98,
+   "A_phrases_found": "3/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP",
+   "words": 98,
+   "last_word_end_s": 18.28,
+   "audio_s": 97.0
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "gap60.wav",
+   "word_timestamp": true,
+   "transcript_sha256": "1d768608d3c73141d14d49e1dc265cd12cafccc0b1d59878a503c5944f380880",
+   "chars_without_punctuation": 98,
+   "A_phrases_found": "3/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP",
+   "words": 98,
+   "last_word_end_s": 18.28,
+   "audio_s": 97.0
+  },
+  {
+   "date": "2026-12-13",
+   "audio": "gap0.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "254cbd3035196226df1f3d43ea88b48fd063319a4e6825a4194d9020757360b2",
+   "chars_without_punctuation": 202,
+   "A_phrases_found": "4/4",
+   "B_phrases_found": "4/4",
+   "finishReason": "STOP"
+  }
+ ],
+ "whisper_large_v3_gap60": {
+  "setting": "faster-whisper large-v3, language ja, beam 5 (defaults otherwise)",
+  "chars_without_punctuation": 257,
+  "A_phrases_found": "4/4",
+  "B_phrases_found": "0/4",
+  "what_happened": "wrote A, then repeated the latter part of A; nothing from B",
+  "cross_check_vs_gemini_gap60_no_timestamps": {
+   "min_chars": 25,
+   "items_only_in_whisper": 1,
+   "item_chars": 51,
+   "item_is": "Whisper repeated text, not B",
+   "items_only_in_gemini": 0
+  }
+ }
+}

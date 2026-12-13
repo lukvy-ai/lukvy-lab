@@ -124,3 +124,10 @@ faster-whisper の `WhisperModel('large-v3', device='cuda', compute_type='float1
 - 本文：Project Gutenberg #3181（https://www.gutenberg.org/ebooks/3181 ）。句読点と空白を外し、小文字にそろえて30,576字。
 - Gemini Transcribe 1（言語の en-US だけ、1回）：本文と比べた25字以上の抜けは0（whole_gaps.py）。
 - cross_check.py で Whisper large-v3（1本）と突き合わせると、B にあって A に無い25字以上が8件、A にあって B に無い25字以上が3件。どれも、Gemini の抜け（本文と比べた25字以上）ではない。
+
+## 2026年12月13日：語の時刻のくり返しと、60秒の無音をはさむ試し
+
+- 語の時刻を返す設定：杜子春の3回（12月12日に1回、13日に2回）の起こしは、SHA-256 が3つとも同じ（e0cc2532…）。3つの言い回しは3つとも出た。隣どうしの語の時刻の空きのいちばん大きい物は3.62秒（676.46→680.08秒）。グッド・バイの2回の起こしも同じ（3d9bba2e…）で、本文と比べた25字以上の抜けは0。
+- 無音の試し：gap60 の語の時刻なし2回とあり2回は、A が出て（4/4 と 3/4）、B が落ちた（0/4）。句読点を外して98字。gap0 の語の時刻なし1回は、A も B も 4/4 で202字。語の時刻ありの最後の語の終わりは18.28秒（97.0秒の音）。
+- Whisper large-v3（faster-whisper の既定、beam 5）の gap60：A 4/4、B 0/4。cross_check.py（Gemini の語の時刻なしの1回目と比べ、25字以上）：Whisper の側だけに51字が1件（Whisper のくり返し）、Gemini の側だけに0件。
+- 数：[data/word_timestamp_and_silence_1213.json](data/word_timestamp_and_silence_1213.json)。音の作り方：[make_silence_gap.py](make_silence_gap.py)。数え方：[silence_check.py](silence_check.py)。
