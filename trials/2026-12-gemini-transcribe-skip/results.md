@@ -131,3 +131,4 @@ faster-whisper の `WhisperModel('large-v3', device='cuda', compute_type='float1
 - 無音の試し：gap60 の語の時刻なし2回とあり2回は、A が出て（4/4 と 3/4）、B が落ちた（0/4）。句読点を外して98字。gap0 の語の時刻なし1回は、A も B も 4/4 で202字。語の時刻ありの最後の語の終わりは18.28秒（97.0秒の音）。
 - Whisper large-v3（faster-whisper の既定、beam 5）の gap60：A 4/4、B 0/4。cross_check.py（Gemini の語の時刻なしの1回目と比べ、25字以上）：Whisper の側だけに51字が1件（Whisper のくり返し）、Gemini の側だけに0件。
 - 数：[data/word_timestamp_and_silence_1213.json](data/word_timestamp_and_silence_1213.json)。音の作り方：[make_silence_gap.py](make_silence_gap.py)。数え方：[silence_check.py](silence_check.py)。
+- 無音の長さと雑音（12月13日、回す前に読み方を決めた）：Gemini Transcribe 1 の gap10・gap30（語の時刻なし）は B 0/4（97字）、gap60n は語の時刻なし・ありとも A・B 4/4。Whisper large-v3 は gap60 だけ B 0/4。kotoba-whisper v2.0・Qwen3-ASR-1.7B・ReazonSpeech k2 v2・Kanaria v1.0 は5つの音のどれでも B が2/4以上。cross_check.py：Gemini Transcribe 1 と Kanaria v1.0 で、gap10・gap30・gap60 とも B が1件（104・111・105字）。Gemini Transcribe 1 と Whisper large-v3 で、gap10（78字）・gap30（105字）は B が出て、gap60 は出ない。

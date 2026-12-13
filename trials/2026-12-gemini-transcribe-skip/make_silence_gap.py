@@ -8,9 +8,11 @@ Usage / 使い方:
 Writes / 書く物:
   gap60.wav = A (899.5-918.0 s) + 60 s of digital silence + B (1099.5-1118.0 s)   97.0 s
   gap0.wav  = A + 0.5 s of digital silence + B                                     37.5 s
+  gap10.wav, gap30.wav = A + 10 s / 30 s of digital silence + B                     47.0 s / 67.0 s
+  gap60n.wav = A + 60 s of quiet white noise (RMS about -50 dBFS, fixed seed) + B   97.0 s
 A and B are two 18.5 s excerpts, both far from the passage skipped in the full file (375-456 s).
 """
-import hashlib, sys, wave
+import hashlib, random, sys, wave
 
 A = (899.5, 918.0)
 B = (1099.5, 1118.0)
@@ -27,8 +29,15 @@ def main():
         frames = w.readframes(w.getnframes())
     width = ch * sw
     a, b = cut(frames, sr, width, *A), cut(frames, sr, width, *B)
-    for name, gap in (('gap60.wav', 60.0), ('gap0.wav', 0.5)):
-        data = a + bytes(int(gap * sr) * width) + b
+    rnd = random.Random(1213); amp = 32768 * 10 ** (-50 / 20)
+    noise = bytearray()
+    for _ in range(60 * sr):
+        v = int(max(-32768, min(32767, round(rnd.gauss(0, amp)))))
+        noise += v.to_bytes(2, 'little', signed=True)
+    mids = (('gap60.wav', bytes(int(60.0 * sr) * width)), ('gap0.wav', bytes(int(0.5 * sr) * width)),
+            ('gap10.wav', bytes(10 * sr * width)), ('gap30.wav', bytes(30 * sr * width)), ('gap60n.wav', bytes(noise)))
+    for name, mid in mids:
+        data = a + mid + b
         with wave.open(name, 'wb') as w:
             w.setnchannels(ch); w.setsampwidth(sw); w.setframerate(sr); w.writeframes(data)
         print(f'{name}: {len(data) // width / sr:.1f} s, PCM SHA-256 {hashlib.sha256(data).hexdigest()}')

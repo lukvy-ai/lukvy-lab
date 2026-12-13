@@ -133,5 +133,233 @@
    "item_is": "Whisper repeated text, not B",
    "items_only_in_gemini": 0
   }
+ },
+ "silence_gap_lengths_and_tools": {
+  "note": "Phrase counts (A and B) per tool and file, 1 run each. Local tools run with the same settings as the ja-asr-compare trial; ReazonSpeech and Kanaria are given 6-12 s pieces cut at quiet points.",
+  "rows": [
+   {
+    "tool": "whisper-large-v3",
+    "audio": "gap0.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 231
+   },
+   {
+    "tool": "whisper-large-v3",
+    "audio": "gap10.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 221
+   },
+   {
+    "tool": "whisper-large-v3",
+    "audio": "gap30.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 209
+   },
+   {
+    "tool": "whisper-large-v3",
+    "audio": "gap60.wav",
+    "A": "4/4",
+    "B": "0/4",
+    "chars_without_punctuation": 257
+   },
+   {
+    "tool": "whisper-large-v3",
+    "audio": "gap60n.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 248
+   },
+   {
+    "tool": "kotoba-whisper-v2.0",
+    "audio": "gap0.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 195
+   },
+   {
+    "tool": "kotoba-whisper-v2.0",
+    "audio": "gap10.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 211
+   },
+   {
+    "tool": "kotoba-whisper-v2.0",
+    "audio": "gap30.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 205
+   },
+   {
+    "tool": "kotoba-whisper-v2.0",
+    "audio": "gap60.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 211
+   },
+   {
+    "tool": "kotoba-whisper-v2.0",
+    "audio": "gap60n.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 211
+   },
+   {
+    "tool": "qwen3-asr-1.7b",
+    "audio": "gap0.wav",
+    "A": "3/4",
+    "B": "3/4",
+    "chars_without_punctuation": 210
+   },
+   {
+    "tool": "qwen3-asr-1.7b",
+    "audio": "gap10.wav",
+    "A": "3/4",
+    "B": "3/4",
+    "chars_without_punctuation": 207
+   },
+   {
+    "tool": "qwen3-asr-1.7b",
+    "audio": "gap30.wav",
+    "A": "3/4",
+    "B": "3/4",
+    "chars_without_punctuation": 207
+   },
+   {
+    "tool": "qwen3-asr-1.7b",
+    "audio": "gap60.wav",
+    "A": "3/4",
+    "B": "3/4",
+    "chars_without_punctuation": 208
+   },
+   {
+    "tool": "qwen3-asr-1.7b",
+    "audio": "gap60n.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 207
+   },
+   {
+    "tool": "reazonspeech-k2-v2",
+    "audio": "gap0.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 202
+   },
+   {
+    "tool": "reazonspeech-k2-v2",
+    "audio": "gap10.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 202
+   },
+   {
+    "tool": "reazonspeech-k2-v2",
+    "audio": "gap30.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 195
+   },
+   {
+    "tool": "reazonspeech-k2-v2",
+    "audio": "gap60.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 204
+   },
+   {
+    "tool": "reazonspeech-k2-v2",
+    "audio": "gap60n.wav",
+    "A": "4/4",
+    "B": "3/4",
+    "chars_without_punctuation": 173
+   },
+   {
+    "tool": "kanaria-v1.0",
+    "audio": "gap0.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 203
+   },
+   {
+    "tool": "kanaria-v1.0",
+    "audio": "gap10.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 201
+   },
+   {
+    "tool": "kanaria-v1.0",
+    "audio": "gap30.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 208
+   },
+   {
+    "tool": "kanaria-v1.0",
+    "audio": "gap60.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 202
+   },
+   {
+    "tool": "kanaria-v1.0",
+    "audio": "gap60n.wav",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 209
+   },
+   {
+    "tool": "gemini-transcribe-1",
+    "audio": "gap10.wav",
+    "word_timestamp": false,
+    "transcript_sha256": "950508b827ce0197b3b3bca7ed04d5407d2801d9933319c2ea0c17b35b78d202",
+    "A": "4/4",
+    "B": "0/4",
+    "chars_without_punctuation": 97
+   },
+   {
+    "tool": "gemini-transcribe-1",
+    "audio": "gap30.wav",
+    "word_timestamp": false,
+    "transcript_sha256": "950508b827ce0197b3b3bca7ed04d5407d2801d9933319c2ea0c17b35b78d202",
+    "A": "4/4",
+    "B": "0/4",
+    "chars_without_punctuation": 97
+   },
+   {
+    "tool": "gemini-transcribe-1",
+    "audio": "gap60n.wav",
+    "word_timestamp": false,
+    "transcript_sha256": "94e54fd5831caac8e29b1fca2ca73ee4101f3b1de5aedfdb4f435e22beb313ec",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 201
+   },
+   {
+    "tool": "gemini-transcribe-1",
+    "audio": "gap60n.wav",
+    "word_timestamp": true,
+    "transcript_sha256": "21ae8a63d0fe48d2dd8717e0988fadd69fd0a4ebdfbaf039174ae05c847ae7e3",
+    "A": "4/4",
+    "B": "4/4",
+    "chars_without_punctuation": 203
+   }
+  ],
+  "cross_check_vs_gemini_no_timestamps": {
+   "kanaria-v1.0": {
+    "gap10": "1 item, 104 chars (B)",
+    "gap30": "1 item, 111 chars (B)",
+    "gap60": "1 item, 105 chars (B)"
+   },
+   "whisper-large-v3": {
+    "gap10": "1 item, 78 chars (B, with a repeated word)",
+    "gap30": "1 item, 105 chars (B)",
+    "gap60": "1 item, 51 chars (Whisper repetition, not B)"
+   }
+  }
  }
 }
