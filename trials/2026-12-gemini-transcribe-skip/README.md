@@ -180,9 +180,9 @@ json.dump({"text": "".join(s["text"] for s in segs), "segments": segs}, open("wh
 
 Google の開発者フォーラム（Google AI Developers Forum）で、似た報告を3つ見つけました（ルクビィが読んだ日は、2つが2026年12月11日、1つが12月13日です）。
 
-- 2026年12月11日、`gemini-transcribe-1`：iOS の音声メモのアプリを作っている人の報告です。85分の音を渡すと、起こしが全体の約77%の所で止まり、後ろの約20分がエラーも無く欠けた、とあります（55分の音は全部返った）。話し手を分ける設定で29分の音を渡すと、最後の約30秒しか返らなかった、とも書いています。同じ報告の中で、Smart モードでは主な話し手の話がまとまって落ちた、とも書いています（原文は "it also dropped whole passages of the main speaker"）。その人は、ルクビィの試しで使った generateContent とは別の呼び出し口の Interactions API を使い、録音は公開していません。 https://discuss.ai.google.dev/t/212423
-- 2026年12月11日、`gemini-transcribe-1`：別の人の報告です。英語の合成の声（約15秒）のあとに60秒のデジタルの無音をはさみ、同じ声をもう一度つないだ約89秒の音を渡すと、時刻を返さない設定では3回とも片方の声だけが返り、語の時刻を返す設定（Interactions API の `timestamp_granularities: ["word"]`）では3回とも両方が返った、とあります。中身の違う2つの英語の声で同じことをした対照でも、時刻なしでは片方が落ち、語の時刻ありでは両方返った（1回ずつ）、と書いています。10秒と30秒の無音は語の時刻ありでしか試していないので、何秒から落ちるかは分からない、とも書いています（原文は "the exact silence duration where omission starts is not established"）。 https://discuss.ai.google.dev/t/212511
-- 2026年11月29日、Gemini Transcribe 1 より前のモデルの `gemini-3.5-transcribe`：ベトナム語のあとに同じ人が英語で話す講義で、英語の長い所が、エラーも無く落ちた、という報告です（有料の枠で、5分の切り出しで試した、とあります）。 https://discuss.ai.google.dev/t/206900
+- 2026年12月11日、`gemini-transcribe-1`：iOS の音声メモのアプリを作っている人の報告です。ふつうの書き起こしのモード（verbatim）で85分の音を渡すと、起こしが全体の約77%の所で止まり、後ろの約20分がエラーも無く欠けた、とあります（55分の音は全部返った）。話し手を分ける設定と語の時刻を返す設定を付けて29分の音を渡すと、最後の約30秒しか返らなかった、とも書いています。同じ報告の中で、Smart モードでは主な話し手の話がまとまって落ちた、とも書いています（原文は "it also dropped whole passages of the main speaker"）。その人は、ルクビィの試しで使った generateContent とは別の呼び出し口の Interactions API を使い、録音は公開していません。 https://discuss.ai.google.dev/t/212423
+- 2026年12月11日、`gemini-transcribe-1`：別の人の報告です。英語の合成の声（約15秒）のあとに60秒のデジタルの無音をはさみ、同じ声をもう一度つないだ約89秒の音を渡すと、時刻を返さない設定では、verbatim と smart の2つのモードで3回ずつ、どれも片方の声だけが返り、語の時刻を返す設定（Interactions API の `timestamp_granularities: ["word"]`）を付けた verbatim では3回とも両方が返った、とあります（smart のモードはこの設定を受け付けない、とも書いています）。中身の違う2つの英語の声で同じことをした対照（モードごとに1回）でも、時刻なしの verbatim は前半だけ、時刻なしの smart は後半だけを返し、語の時刻を付けた verbatim は両方を返した、と書いています。10秒と30秒の無音は語の時刻ありでしか試していないので、何秒から落ちるかは分からない、とも書いています（原文は "the exact silence duration where omission starts is not established"）。 https://discuss.ai.google.dev/t/212511
+- Gemini Transcribe 1 より前のモデルの `gemini-3.5-transcribe`：ベトナム語のあとに同じ人が英語で話す講義で、英語の長い所が、エラーも無く落ちた、という報告です（有料の枠で、2026年11月29日に5分の切り出しで試した、とあります）。 https://discuss.ai.google.dev/t/206900
 
 どれも、起こしの一部がエラー無しで欠けた点は同じで、欠け方は、音の後ろ、ある言語の所、話のまとまりとさまざまです。この頁の例は、generateContent に言語だけを付けて公開の朗読（26分と39分）を渡し、どちらも途中の話が1つずつ欠けた物です。26分の杜子春は、誰でも同じ音を作り直して試せます。
 
