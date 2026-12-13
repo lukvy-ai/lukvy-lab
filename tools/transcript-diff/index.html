@@ -572,6 +572,7 @@
       });
     }
 
+    let scrollToResults = false;
     byId("load-example").addEventListener("click", () => {
       const [before, omitted, after] = JSON.parse(byId("example-transcript").textContent);
       byId("text-a").value = before + after;
@@ -584,6 +585,10 @@
       currentResult = null;
       results.hidden = true;
       setFeedback("exampleLoaded");
+      // 例を入れたら、そのまま突き合わせて、結果の所まで画面を送る（12/13：押す回数を1回にした。スマホでは結果がボタンの下で見えないため。もう一度「突き合わせる」を押しても同じ結果が出る）
+      scrollToResults = true;
+      if (form.requestSubmit) form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", {cancelable: true}));
     });
 
     threshold.addEventListener("invalid", event => {
@@ -675,10 +680,12 @@
         currentResult = await runComparison(a, b, threshold.valueAsNumber);
         showResults(currentResult);
         setFeedback("finished");
+        if (scrollToResults) results.scrollIntoView({block: "start"});
       } catch (error) {
         setFeedback("", error instanceof PageError ? error : new PageError("failed"));
       } finally {
         controls.disabled = false;
+        scrollToResults = false;
       }
     });
 
