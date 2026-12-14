@@ -1,0 +1,86 @@
+{
+ "note": "December 14, 2026. The 60 s gap of gap60.wav filled with quieter white noise than gap60n.wav (about -50 dBFS): about -60, -70 and -90 dBFS RMS, one fixed seed each (make_silence_gap.py). gemini-transcribe-1 through generateContent with audioTranscriptionConfig = {languageCodes: [ja-JP]}, no word timestamps, no mode, 1 run each. Kanaria v1.0 run as in silence_gap_lengths_and_tools (1 run each). Phrase counts as in the other rows (4 phrases from A, 4 from B). Transcript texts are not included; SHA-256 is of the transcript text file as saved. The reading was written down before running; the prediction (B comes back at -90 dBFS because no long run of exact zeros remains) was wrong.",
+ "files": [
+  {
+   "audio": "gap60d90.wav",
+   "noise_rms_dbfs": -90,
+   "seed": 1390,
+   "pcm_sha256": "b8d80483146bc5debee46aa6adde731030fa9032d5b0617f5b8e54db562bcd1a"
+  },
+  {
+   "audio": "gap60d70.wav",
+   "noise_rms_dbfs": -70,
+   "seed": 1370,
+   "pcm_sha256": "fe9278d31e8ef8b9fd6415e0a8e5e13614a5c54040ab87d4af4f10bc06675a20"
+  },
+  {
+   "audio": "gap60d60.wav",
+   "noise_rms_dbfs": -60,
+   "seed": 1360,
+   "pcm_sha256": "7ad72f129ef983d74e479b20f4779fb155d44190254930fa22ee4b7f98282d52"
+  }
+ ],
+ "gemini_transcribe_1": [
+  {
+   "date": "2026-12-14",
+   "audio": "gap60d90.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "1b04cd523eb21cf642ac9d8d62e7803c3140befca9fed4e202328b874325fbce",
+   "chars_without_punctuation": 98,
+   "A_phrases_found": "4/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP"
+  },
+  {
+   "date": "2026-12-14",
+   "audio": "gap60d70.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "6d23253ea4cca0f6e6692290539f8e567d3674bdf8852b266963118479245f8d",
+   "chars_without_punctuation": 96,
+   "A_phrases_found": "3/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP"
+  },
+  {
+   "date": "2026-12-14",
+   "audio": "gap60d60.wav",
+   "word_timestamp": false,
+   "transcript_sha256": "add25ccc772d56eefb285ee8d09d701c25fce4ebea115f572d6f492da390035a",
+   "chars_without_punctuation": 97,
+   "A_phrases_found": "3/4",
+   "B_phrases_found": "0/4",
+   "finishReason": "STOP"
+  }
+ ],
+ "kanaria_v1_0": [
+  {
+   "audio": "gap60d90.wav",
+   "transcript_sha256": "46ba9082303b5e77490e337611ad0813bb4f68b0959deb12e55521043d05ddef",
+   "A": "4/4",
+   "B": "4/4",
+   "chars_without_punctuation": 203
+  },
+  {
+   "audio": "gap60d70.wav",
+   "transcript_sha256": "c42d0367bcec331417feea5351e3c2f28df1f2851b545549e20e36a977848d98",
+   "A": "4/4",
+   "B": "4/4",
+   "chars_without_punctuation": 205
+  },
+  {
+   "audio": "gap60d60.wav",
+   "transcript_sha256": "b7a54201d164ec31f9f956bb959b5fd412bcbdfab39ce3e4fcec148253f49ea2",
+   "A": "4/4",
+   "B": "4/4",
+   "chars_without_punctuation": 202
+  }
+ ],
+ "cross_check_vs_gemini_no_timestamps": {
+  "kanaria-v1.0": {
+   "gap60d90": "1 item, 106 chars (B)",
+   "gap60d70": "1 item, 108 chars (B)",
+   "gap60d60": "1 item, 105 chars (B)"
+  },
+  "note": "cross_check.py, 25 chars or more. Items only in Gemini's transcript: 0 for all three."
+ }
+}
