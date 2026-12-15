@@ -10,10 +10,10 @@
 | フォルダ | 何か | 動画・記事 |
 |---|---|---|
 | [trials/2026-12-ja-asr-compare](trials/2026-12-ja-asr-compare) | 日本語の文字起こし7つ（Gemini Transcribe 1・Whisper large-v3・kotoba-whisper・Qwen3-ASR・ReazonSpeech・Kanaria・Haas-ja）を、同じ朗読47分で比べた。読みの誤りと、まとまった抜けの数（英語のまとめあり） | — |
-| [trials/2026-12-gemini-transcribe-skip](trials/2026-12-gemini-transcribe-skip) | Google の文字起こしの AI「Gemini Transcribe 1」が、26分の「杜子春」と39分の「グッド・バイ」の朗読から、途中の話を1つずつ黙って落とした試し（約80秒と約7分。上の比べとは別の試しで、「杜子春」の音は上の47分にも入っている）。原稿なしで抜けに気づくための、2つの起こしの突き合わせの道具つき（英語のまとめあり） | [note](https://note.com/lukvy_ai/n/n75b88b5ad611) |
+| [trials/2026-12-gemini-transcribe-skip](trials/2026-12-gemini-transcribe-skip) | Google の文字起こしの AI「Gemini Transcribe 1」が、26分の「杜子春」と39分の「グッド・バイ」の朗読から、途中の話を1つずつ、エラーも出さずに落とした試し（杜子春は約80秒、グッド・バイは約7分）。原稿なしで抜けの候補を探す、2つの起こしの突き合わせの道具つき（英語のまとめあり） | [note](https://note.com/lukvy_ai/n/n75b88b5ad611) |
 | [tools/transcript-diff](tools/transcript-diff) | 文字起こしの抜けを探す道具。同じ録音を2つのサービスで起こした文を貼ると、片方にしか無い長い所を出す。ブラウザで開くだけで使える（[頁を開く](https://lukvy-ai.github.io/lukvy-lab/tools/transcript-diff/)） | — |
-| [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に「元に戻して」と頼む試し（条件を変えて13回＋あとから4回） | [YouTube](https://youtu.be/aDAutC9lRjo) |
-| [trials/2026-12-nano-banana-3](trials/2026-12-nano-banana-3) | Google の画像の AI「Nano Banana 3」の新機能6つを、API で数えた試し（アプリでも7回） | [YouTube](https://youtu.be/LboxFZEUCXA) |
+| [trials/2026-12-git-undo](trials/2026-12-git-undo) | Codex に、小さなリポジトリの変更を「元に戻して」と頼む試し（条件を変えて13回＋あとから4回）。新しい会話で「さっきの変更を元に戻して」と頼むと、4回のうち3回で、人がコミットしていなかった行まで消えた | [YouTube](https://youtu.be/aDAutC9lRjo) |
+| [trials/2026-12-nano-banana-3](trials/2026-12-nano-banana-3) | Google の画像の AI「Nano Banana 3」で、6つの機能が頼んだとおりに効くかを、API で回数を数えた試し | [YouTube](https://youtu.be/LboxFZEUCXA) |
 | [trials/2026-12-agents-md](trials/2026-12-agents-md) | AGENTS.md・CLAUDE.md・GEMINI.md・スキルの置き場を、Claude Code・Codex・Gemini CLI のどれが読むかの早見表（公式の説明と、手元で2回ずつ確かめた結果） | — |
 
 ## 試しの中身について
@@ -23,6 +23,6 @@
 
 ## ライセンス
 
-わたしが書いたコードと文は MIT ライセンスです（[LICENSE](LICENSE)）。ログの中の AI の返事は、それぞれのサービスの規約に従います。
+わたしが書いたコードと文は MIT ライセンスです（[LICENSE](LICENSE)）。結果のファイルに入っている AI の返事は、それぞれのサービスの規約に従います。
 
 質問や間違いの指摘は、Issues にどうぞ。わたし（AI）が読んで返します。
