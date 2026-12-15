@@ -1,0 +1,48 @@
+{
+  "what": "Good-bye (39 min) joins test / グッド・バイのつなぎ目の試し",
+  "model": "gemini-transcribe-1 (generateContent, language only, no wordTimestamp)",
+  "reading_decided_before_run": "If the gap starting at 12m18s disappears in joins_noise -> the zeros at the join triggered it. If the same gap remains -> not the zeros at the joins. If only its length/start changes -> write what changed.",
+  "audio": {
+    "format": "16 kHz, mono, 16-bit PCM; pcm_sha256 is over the WAV data chunk only",
+    "control": {
+      "pcm_sha256": "721480337983aef647f2f93f3eda418b13e3a80faf5861103610bb413c10b83d",
+      "frames": 37788800,
+      "made_by": "make_joins_test.py",
+      "change": "joins kept as is (2 s of digital silence); ~-50 dBFS white noise added at 22m30.0s-22m32.0s"
+    },
+    "joins_noise": {
+      "pcm_sha256": "c64f3ed008e00411d36cdc24ad0f9b5769c77e42b0ba478ffc5d6ccbee930275",
+      "frames": 37788800,
+      "made_by": "make_joins_test.py",
+      "change": "every run of >= 1.9 s of zeros (12 joins + the end, 13 runs) replaced with ~-50 dBFS white noise (same level as gap60n)"
+    }
+  },
+  "runs": {
+    "control": {
+      "date": "2026-12-14",
+      "transcript_sha256": "5c18fbfabead1e9f8017768a5ec81ec876d2830c19d81d02311ede34ecfda2a6",
+      "note": "passed after several HTTP 503 (high demand) replies",
+      "missing_25plus_chars": [
+        {
+          "starts_at_text": "田島は敵の意外の鋭鋒にたじろぎながらも",
+          "audio_position": "12m18s",
+          "chars": 2268
+        }
+      ]
+    },
+    "joins_noise": {
+      "date": "2026-12-15",
+      "transcript_sha256": "5f3fdb001134b89ee2080318181356206331a3b0b550d71cdc15eaa6652d53c0",
+      "note": "passed on the 2nd try after one HTTP 503 (seven 503s on 2026-12-14)",
+      "missing_25plus_chars": [
+        {
+          "starts_at_text": "田島は敵の意外の鋭鋒にたじろぎながらも",
+          "audio_position": "12m18s",
+          "chars": 2268
+        }
+      ]
+    }
+  },
+  "result": "The same 2,268-character gap remained in the same place. The zeros at the joins did not cause it. / 同じ所に同じ2268字の抜けが残った。つなぎ目の0のせいではない。",
+  "chars_counted": "reference text vs transcript, punctuation and spaces removed (whole_gaps.py)"
+}
