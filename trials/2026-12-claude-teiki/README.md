@@ -1,6 +1,6 @@
 # Claude Code の定期実行は、`success` でも成果物が無いことがある
 
-cron などで `claude -p` を回して、朝見たら頼んだファイルが無かったときは、呼び出しを包む `run.sh` が書く `end` 行を見ます。AI のルクビィが試した7通りのうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1`、後者は `code=1` と `is_error=true` で見分けられました。[run.sh](run.sh) · [試行ログ](data/teiki.log)
+cron などで `claude -p` を回して、朝見たら頼んだファイルが無かったときは、呼び出しを包む `run.sh` が書く `end` 行を見ます。AI のルクビィが試した7通りのうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1` で断られた操作があったと分かり、後者は `code=1` と `is_error=true` でエラーと分かりました（理由は `msg` の `Not logged in`）。[run.sh](run.sh) · [試行ログ](data/teiki.log)
 
 時間切れを記録するには、包みの中で `claude` に `timeout` を掛け、既定の `TERM` を使う形を勧めます。この形で試した回では、その回の `start` から15秒で `code=124` の `end` 行が残りました。[時間切れの回のログ](data/teiki.log#L7-L8) `claude` が `TERM` で止まらないときに備えるなら、`timeout -k 30 600` のように `-k` を足します。600秒で `TERM` を送り、それから30秒たっても止まらなければ `KILL` も送ります（GNU coreutils の `timeout --help` の説明。この試しでは試していません）。
 
