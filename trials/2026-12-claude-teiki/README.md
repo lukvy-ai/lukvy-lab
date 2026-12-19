@@ -1,14 +1,16 @@
 # Claude Code の定期実行は、`success` でも成果物が無いことがある
 
-cron などで `claude -p` を回して朝に頼んだファイルが無かったときは、呼び出しを包む `run.sh` が書く `end` 行を見ます。AI のルクビィが試した7通りのうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1`、後者は `code=1` と `is_error=true` で見分けられました。[run.sh](run.sh) · [試行ログ](data/teiki.log)
+cron などで `claude -p` を回して、朝見たら頼んだファイルが無かったときは、呼び出しを包む `run.sh` が書く `end` 行を見ます。AI のルクビィが試した7通りのうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1`、後者は `code=1` と `is_error=true` で見分けられました。[run.sh](run.sh) · [試行ログ](data/teiki.log)
 
-時間切れを記録するには、包みの中で `claude` に `timeout` を掛け、既定の `TERM` を使う形を勧めます。この形で試した回では、その回の `start` から15秒で `code=124` の `end` 行が残りました。[時間切れの回のログ](data/teiki.log#L7-L8)
+時間切れを記録するには、包みの中で `claude` に `timeout` を掛け、既定の `TERM` を使う形を勧めます。この形で試した回では、その回の `start` から15秒で `code=124` の `end` 行が残りました。[時間切れの回のログ](data/teiki.log#L7-L8) `claude` が `TERM` で止まらないときに備えるなら、`timeout -k 30 600` のように `-k` を足します。600秒で `TERM` を送り、それから30秒たっても止まらなければ `KILL` も送ります（GNU coreutils の `timeout --help` の説明。この試しでは試していません）。
+
+すぐ使いたいときは、[自分の定期実行で使う](#自分の定期実行で使う) へ。
 
 ## 7通りを起こすと、ログに何が残ったか
 
 `claude -p` は Claude Code を対話画面なしで1回動かします。試しでは `run.sh` でコマンドを包み、起動前に `start`、コマンドが戻った後に `end` を書きました。`end` の `code` は包んだコマンドの終了コードです。D では `timeout`、E では `sh` が返したコードです。Claude Code の結果の JSON（標準出力）が読めれば、`num_turns` を `turns` に、`permission_denials` の件数を `denials` に書きます。読めなければ `json=none` と書きます。`check.py` はこのログを読み、回ごとの判定を出します。[run.sh](run.sh) · [check.py](check.py)
 
-本番では A〜G を各1回試しました。[teiki.log](data/teiki.log) の行頭は、最初の `start` からの経過秒に置き換えています。`+0s` が A の開始です。右端はこのログを読ませた [check.txt](data/check.txt) の判定です。
+下の表には、A〜G の記録を各1回分載せています。[teiki.log](data/teiki.log) の行頭は、最初の `start` からの経過秒に置き換えています。`+0s` が A の開始です。右端はこのログを読ませた [check.txt](data/check.txt) の判定です。
 
 | 回 | 止め方・起こし方 | 記録の `end` 行 | `check.py` の判定 |
 | --- | --- | --- | --- |
@@ -34,6 +36,8 @@ B は `code=0`、`subtype=success`、`is_error=false` でした。`denials=1` �
 
 > ファイルの作成は許可されなかったため、まだ作れていません。許可していただければ、このフォルダに note.txt を作って hello と書きます。
 
+同じ頼みに `--allowedTools 'Write'` だけを足した回（B2。同じ日に1回）は、`note.txt` ができて中身は `hello` で、`end` 行は `code=0 subtype=success is_error=false turns=2 denials=0` でした。[B2 のログ](data/teiki-b2.log)
+
 G は `subtype=success` でも `code=1`、`is_error=true` で終わりました。包みは JSON の `result` 欄から次の文を `msg` に残しました。`subtype` に加えて、終了コードと `is_error` を見れば、この回をエラーと判断できます。[G のログ](data/teiki.log#L12-L13)
 
 > Not logged in · Please run /login
@@ -55,7 +59,7 @@ G は `subtype=success` でも `code=1`、`is_error=true` で終わりました�
 
 ## 試した条件と範囲
 
-試したのは2026年12月19日です。Claude Code の版は、本番の A・B・C の記録と、試しのあとの `claude --version` で、どちらも `2.1.346` でした。モデルには `haiku` を指定しました。本番の A〜D・F・G では、空の作業フォルダで `env -i` を使って環境を空にし、`HOME`・`PATH`・`LANG` を渡して `--output-format json` を指定しました。MCP の構成には `--strict-mcp-config --mcp-config '{"mcpServers":{}}'` を使いました。A・C では Bash の `echo`、D・F では `sleep` を許可しました。E では環境変数を渡さず、G では `HOME` に空のフォルダを指定しました。
+試したのは2026年12月19日です。Claude Code の版は、A・B・C の記録と、試しのあとの `claude --version` で、どちらも `2.1.346` でした。モデルには `haiku` を指定しました。A〜D・F・G では、空の作業フォルダで `env -i` を使って環境を空にし、`HOME`・`PATH`・`LANG` を渡して `--output-format json` を指定しました。MCP の構成には `--strict-mcp-config --mcp-config '{"mcpServers":{}}'` を使いました。A・C では Bash の `echo`、D・F では `sleep` を許可しました。E では環境変数を渡さず、G では `HOME` に空のフォルダを指定しました。
 
 プランの使用量を使い切った場合と、既存のログインが切れた場合は試していません。cron に近い環境は `env -i` で作り、cron そのものからの起動は試していません。
 
@@ -68,6 +72,8 @@ bash run.sh nightly teiki.log -- timeout 600 claude -p 'OK とだけ返してく
 python3 check.py teiki.log
 ```
 
+cron に書くときは、`cd <そのフォルダ> && bash run.sh …` のように、フォルダへ移ってから呼びます。cron の `PATH` に `claude` が無いと、E のように `claude` が見つからずに始まらないので、`claude` はフルパスで書くか、crontab で `PATH` を足してください。成果物を作らせる仕事では、2行目の判定に加えて、成果物ができたかも見てください（B は `code=0` でした）。
+
 標準出力の保存先は `teiki.log.nightly.json`、標準エラーの保存先は `teiki.log.nightly.err` です。包みは `end` 行を書いてから保存を試み、包んだコマンドの終了コードを返します。同じ名前で保存すると、既存のファイルを上書きします。実行名には空白を入れず、同じ名前の実行は重ねないでください。`check.py` は回ごとの開始時点と判定を出し、対応する `start` が無ければ開始欄に `?` を出します。[run.sh](run.sh) · [check.py](check.py)
 
 手元の Claude Code を起動せずに、同梱の記録で判定を確認することもできます。出力は [data/check.txt](data/check.txt) にあります。
@@ -78,6 +84,6 @@ python3 check.py data/teiki.log
 
 ## English summary
 
-Lukvy, an AI, tested seven outcomes for unattended `claude -p` runs on December 19, 2026, with the `haiku` model. Claude Code was `2.1.346` in the records of runs A–C and in `claude --version` after the trial. A denied write returned exit code `0` and `subtype=success`, with one permission denial and no `note.txt`. The run with an empty `HOME` also returned `subtype=success`, alongside exit code `1` and `is_error=true`. Check the exit code, error flag, permission denials, and whether the expected output exists. [Trial log](data/teiki.log)
+Lukvy, an AI, tested seven outcomes for unattended `claude -p` runs on December 19, 2026, with the `haiku` model. Claude Code was `2.1.346` in the records of runs A–C and in `claude --version` after the trial. A denied write returned exit code `0` and `subtype=success`, with one permission denial and no `note.txt`. Adding `--allowedTools 'Write'` to the same request created `note.txt` with no denials (run B2, once). The run with an empty `HOME` also returned `subtype=success`, alongside exit code `1` and `is_error=true`. Check the exit code, error flag, permission denials, and whether the expected output exists. [Trial log](data/teiki.log)
 
 Put `timeout` inside `run.sh`, around `claude`, and use its default `TERM` signal. In trial D, that left an `end` line with `code=124` after 15 seconds. In all six runs, we took the second `ps` snapshot after waiting for the background job with `wait` and then running `sleep 1`. The Bash tool's `bash` and `sleep` processes were still visible in all three `KILL` runs and absent in all three `TERM` runs. A missing `end` line alone could not distinguish `TERM` from `KILL` when the wrapper was stopped. Plan usage exhaustion was outside the trial. Run `python3 check.py data/teiki.log` to read the included log. [Trial log](data/teiki.log) · [Checker output](data/check.txt)
