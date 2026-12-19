@@ -1,0 +1,13 @@
++0s start A
++3s end A code=0 subtype=success is_error=false turns=2 denials=0
++3s start B
++8s end B code=0 subtype=success is_error=false turns=2 denials=1
++8s start C
++11s end C code=1 subtype=error_max_turns is_error=true turns=2 denials=0
++11s start D
++26s end D code=124 json=none
++27s start E
++27s end E code=127 json=none
++27s start F
++43s start G
++44s end G code=1 subtype=success is_error=true turns=1 denials=0 msg="Not logged in · Please run /login"
