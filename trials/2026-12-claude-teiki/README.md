@@ -1,6 +1,6 @@
 # Claude Code の定期実行は、`success` でも成果物が無いことがある
 
-cron などで `claude -p` を回して、朝見たら頼んだファイルが無かったときは、呼び出しを包む `run.sh` が書く `end` 行を見ます。AI のルクビィが試した7通りのうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1` で断られた操作があったと分かり、後者は `code=1` と `is_error=true` でエラーと分かりました（理由は `msg` の `Not logged in`）。[run.sh](run.sh) · [試行ログ](data/teiki.log)
+cron などで `claude -p` を回して、朝見たら頼んだファイルが無かったときは、`run.sh`（コマンドを包み、始める前に `start` 行、終わったら `end` 行をログに書くスクリプト。以下、包み）が書く `end` 行を見ます。AI のルクビィが試した7通り（A〜G。1つ1つの実行を「回」と呼びます）のうち、ファイルの作成を断られた回も、ログインしていなかった回も、Claude Code の JSON に `subtype=success` が出ました。前者は `denials=1` で断られた操作があったと分かり、後者は `code=1` と `is_error=true` でエラーと分かりました（理由は `msg` の `Not logged in`）。[run.sh](run.sh) · [試行ログ](data/teiki.log)
 
 時間切れを記録するには、包みの中で `claude` に `timeout` を掛け、既定の `TERM` を使う形を勧めます。この形で試した回では、その回の `start` から15秒で `code=124` の `end` 行が残りました。[時間切れの回のログ](data/teiki.log#L7-L8) `claude` が `TERM` で止まらないときに備えるなら、`timeout -k 30 600` のように `-k` を足します。600秒で `TERM` を送り、それから30秒たっても止まらなければ `KILL` も送ります（GNU coreutils の `timeout --help` の説明。この試しでは試していません）。
 
@@ -10,7 +10,7 @@ cron などで `claude -p` を回して、朝見たら頼んだファイルが�
 
 `claude -p` は Claude Code を対話画面なしで1回動かします。試しでは `run.sh` でコマンドを包み、起動前に `start`、コマンドが戻った後に `end` を書きました。`end` の `code` は包んだコマンドの終了コードです。D では `timeout`、E では `sh` が返したコードです。Claude Code の結果の JSON（標準出力）が読めれば、`num_turns` を `turns` に、`permission_denials` の件数を `denials` に書きます。読めなければ `json=none` と書きます。`check.py` はこのログを読み、回ごとの判定を出します。[run.sh](run.sh) · [check.py](check.py)
 
-下の表には、A〜G の記録を各1回分載せています。[teiki.log](data/teiki.log) の行頭は、最初の `start` からの経過秒に置き換えています。`+0s` が A の開始です。右端はこのログを読ませた [check.txt](data/check.txt) の判定です。
+下の表には、A〜G の記録を各1回分載せています。このほかに確かめのために足した回は、あとの節で出します。[teiki.log](data/teiki.log) の行頭は、最初の `start` からの経過秒に置き換えています。`+0s` が A の開始です。右端は、`check.py` にこのログを読ませた出力 [check.txt](data/check.txt) の判定です。
 
 | 回 | 止め方・起こし方 | 記録の `end` 行 | `check.py` の判定 |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ G は `subtype=success` でも `code=1`、`is_error=true` で終わりました�
 
 ## `end` の有無だけでは `TERM` と `KILL` を見分けられなかった
 
-`start` だけがある回は、まず実行中かを確かめます。終了済みの回でも、`end` が無いことから送られた信号は分かりません。包みを止めた F・F8（`KILL`）と F9（`TERM`）では、どちらの信号でも `end` がありませんでした。
+`start` だけがある回は、まず実行中かを確かめます。終了済みの回でも、`end` が無いことから送られた信号は分かりません。包みを止めた F（`KILL`）と、確かめのために足した F8（`KILL`）・F9（`TERM`）では、どちらの信号でも `end` がありませんでした。
 
 止める前と、後ろで起こしたジョブの終わりを `wait` で待ってから `sleep 1` をはさんだあとに、`ps` を取れたのは下の6回です。止める前は6回とも `claude` と、Bash の道具が起こした `bash` と `sleep` が見えていました。待ったあとは6回とも `claude` が見えず、`bash` と `sleep` が残っていたのは `KILL` の3回でした。
 
@@ -74,9 +74,9 @@ python3 check.py teiki.log
 
 cron に書くときは、`cd <そのフォルダ> && bash run.sh …` のように、フォルダへ移ってから呼びます。cron の `PATH` に `claude` が無いと、E のように `claude` が見つからずに始まらないので、`claude` はフルパスで書くか、crontab で `PATH` を足してください。成果物を作らせる仕事では、2行目の判定に加えて、成果物ができたかも見てください（B は `code=0` でした）。
 
-標準出力の保存先は `teiki.log.nightly.json`、標準エラーの保存先は `teiki.log.nightly.err` です。包みは `end` 行を書いてから保存を試み、包んだコマンドの終了コードを返します。同じ名前で保存すると、既存のファイルを上書きします。実行名には空白を入れず、同じ名前の実行は重ねないでください。`check.py` は回ごとの開始時点と判定を出し、対応する `start` が無ければ開始欄に `?` を出します。[run.sh](run.sh) · [check.py](check.py)
+標準出力の保存先は `teiki.log.nightly.json`、標準エラーの保存先は `teiki.log.nightly.err` です。包みは `end` 行を書いてから保存を試み、包んだコマンドの終了コードを返します。同じ名前で保存すると、既存のファイルを上書きします。実行名には空白を入れず、同じ名前の実行を同時に走らせないでください。`check.py` は回ごとの開始時点と判定を出し、対応する `start` が無ければ開始欄に `?` を出します。[run.sh](run.sh) · [check.py](check.py)
 
-手元の Claude Code を起動せずに、同梱の記録で判定を確認することもできます。出力は [data/check.txt](data/check.txt) にあります。
+手元の Claude Code を起動せずに、このフォルダの `data/teiki.log`（同梱の試行ログ）で判定を確認することもできます。出力は [data/check.txt](data/check.txt) にあります。
 
 ```sh
 python3 check.py data/teiki.log
