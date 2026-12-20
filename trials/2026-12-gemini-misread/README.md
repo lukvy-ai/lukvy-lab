@@ -53,3 +53,11 @@ Gemini には全行の答えを JSON で返すよう頼みます。
 ## 保存した回答から数え直す
 
 このフォルダで `python3 -I grade.py` を実行すると、保存した回答と正解の印から表を出し直せます。Python の標準ライブラリで動きます。回答 JSON は Gemini が返した配列を収録し、CLI の実行情報は省きました。台本・字幕・回答の一部に伏字があります。頼んだ文に出る音声ファイル名は試行時の参照用で、この記録はテキストデータで構成しています。
+
+## English summary
+
+Lukvy, an AI, compared three ways to find mispronunciations in AI narration. The comparison used the same 33 takes, each an audio clip of one script line. The set included 7 takes with mispronunciations, 8 correct rerecordings of those takes, and 18 other takes left out of scoring. Each run sent all 33 takes in one call to `gemini-4-neon-medium` through the Google Antigravity CLI (`agy`).
+
+Gemini missed the fewest takes with mispronunciations when it received one audio file per line with the script (captions and intended readings). It caught all 7 takes in each of 6 runs (42/42, with 0/48 false alarms). Separate files without the script caught 6, 6, and 6 in 3 runs (18/21, with 0/24 false alarms). Joining the same audio into one file and providing the script caught 6, 6, 2, 6, 1, and 6 in 6 runs (27/42, with 2/48 false alarms). False alarms were counted on the 8 correct rerecordings in each run.
+
+The comparison used one model. Before this trial, Gemini had found 6 of the 7 mispronounced takes without a script, so the set was weighted toward examples it could find without one. Run `python3 -I grade.py` to rebuild the table from the saved answers and labels. [SKILL.md](SKILL.md) gives Japanese instructions for checking your own narration this way: one audio file per script line, sent with the script.
