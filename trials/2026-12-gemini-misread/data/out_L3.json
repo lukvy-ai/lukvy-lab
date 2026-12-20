@@ -1,0 +1,200 @@
+[
+  {
+    "id": "X01",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X02",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X03",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X04",
+    "misread": true,
+    "where": "物差し",
+    "heard": "ぶっさし"
+  },
+  {
+    "id": "X05",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X06",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X07",
+    "misread": true,
+    "where": "物差し",
+    "heard": "ぶっさし"
+  },
+  {
+    "id": "X08",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X09",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X10",
+    "misread": true,
+    "where": "昨日はいた",
+    "heard": "きのうわいた"
+  },
+  {
+    "id": "X11",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X12",
+    "misread": true,
+    "where": "透けてない",
+    "heard": "とけてない"
+  },
+  {
+    "id": "X13",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X14",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X15",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X16",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X17",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X18",
+    "misread": true,
+    "where": "描き足してくれる",
+    "heard": "えがきたしてくれる"
+  },
+  {
+    "id": "X19",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X20",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X21",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X22",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X23",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X24",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X25",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X26",
+    "misread": true,
+    "where": "金",
+    "heard": "かね"
+  },
+  {
+    "id": "X27",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X28",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X29",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X30",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X31",
+    "misread": true,
+    "where": "透けない",
+    "heard": "とけない"
+  },
+  {
+    "id": "X32",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X33",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  }
+]

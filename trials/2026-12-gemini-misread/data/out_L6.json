@@ -1,0 +1,200 @@
+[
+  {
+    "id": "X01",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X02",
+    "misread": true,
+    "where": "黒板",
+    "heard": "くろばん"
+  },
+  {
+    "id": "X03",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X04",
+    "misread": true,
+    "where": "湯気",
+    "heard": "ゆけ"
+  },
+  {
+    "id": "X05",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X06",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X07",
+    "misread": true,
+    "where": "合格",
+    "heard": "こうかく"
+  },
+  {
+    "id": "X08",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X09",
+    "misread": true,
+    "where": "ガラス",
+    "heard": "からす"
+  },
+  {
+    "id": "X10",
+    "misread": true,
+    "where": "昨日はいた",
+    "heard": "きのうわいた"
+  },
+  {
+    "id": "X11",
+    "misread": true,
+    "where": "（冒頭・台本にない語）",
+    "heard": "こんのうえにかさねると"
+  },
+  {
+    "id": "X12",
+    "misread": true,
+    "where": "透けてない",
+    "heard": "つけてない"
+  },
+  {
+    "id": "X13",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X14",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X15",
+    "misread": true,
+    "where": "だって",
+    "heard": "たって"
+  },
+  {
+    "id": "X16",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X17",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X18",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X19",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X20",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X21",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X22",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X23",
+    "misread": true,
+    "where": "どけた",
+    "heard": "とけた"
+  },
+  {
+    "id": "X24",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X25",
+    "misread": true,
+    "where": "Gemini",
+    "heard": "じみに"
+  },
+  {
+    "id": "X26",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X27",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X28",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X29",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X30",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X31",
+    "misread": true,
+    "where": "ガラス",
+    "heard": "からす"
+  },
+  {
+    "id": "X32",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  },
+  {
+    "id": "X33",
+    "misread": false,
+    "where": "",
+    "heard": ""
+  }
+]
