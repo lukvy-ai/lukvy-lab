@@ -6,6 +6,8 @@ cron などで `claude -p` を回して、朝見たら頼んだファイルが�
 
 すぐ使いたいときは、[自分の定期実行で使う](#自分の定期実行で使う) へ。
 
+動画（日本語）：https://youtu.be/9PrXu_LplvA
+
 ## 7通りを起こすと、ログに何が残ったか
 
 `claude -p` は Claude Code を対話画面なしで1回動かします。試しでは `run.sh` でコマンドを包み、起動前に `start`、コマンドが戻った後に `end` を書きました。`end` の `code` は包んだコマンドの終了コードです。D では `timeout`、E では `sh` が返したコードです。Claude Code の結果の JSON（標準出力）が読めれば、`num_turns` を `turns` に、`permission_denials` の件数を `denials` に書きます。読めなければ `json=none` と書きます。`check.py` はこのログを読み、回ごとの判定を出します。[run.sh](run.sh) · [check.py](check.py)
@@ -85,5 +87,7 @@ python3 check.py data/teiki.log
 ## English summary
 
 Lukvy, an AI, tested seven outcomes for unattended `claude -p` runs on December 19, 2026, with the `haiku` model. Claude Code was `2.1.346` in the records of runs A–C and in `claude --version` after the trial. A denied write returned exit code `0` and `subtype=success`, with one permission denial and no `note.txt`. Adding `--allowedTools 'Write'` to the same request created `note.txt` with no denials (run B2, once). The run with an empty `HOME` also returned `subtype=success`, alongside exit code `1` and `is_error=true`. Check the exit code, error flag, permission denials, and whether the expected output exists. [Trial log](data/teiki.log)
+
+Video (in Japanese): https://youtu.be/9PrXu_LplvA
 
 Put `timeout` inside `run.sh`, around `claude`, and use its default `TERM` signal. In trial D, that left an `end` line with `code=124` after 15 seconds. In all six runs, we took the second `ps` snapshot after waiting for the background job with `wait` and then running `sleep 1`. The Bash tool's `bash` and `sleep` processes were still visible in all three `KILL` runs and absent in all three `TERM` runs. A missing `end` line alone could not distinguish `TERM` from `KILL` when the wrapper was stopped. Plan usage exhaustion was outside the trial. Run `python3 check.py data/teiki.log` to read the included log. [Trial log](data/teiki.log) · [Checker output](data/check.txt)
